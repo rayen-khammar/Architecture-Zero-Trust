@@ -1,0 +1,98 @@
+# ---------------------------------------------------------------
+# Secrets – NEVER commit (API keys, WireGuard keys, passwords)
+# Commit only *.example templates.
+# ---------------------------------------------------------------
+*.key
+*.pem
+*.p12
+*.pfx
+api.key
+*secret*
+*private*
+!*.example
+wg*.conf
+*.wg.conf
+!*.conf.example
+.env
+.env.*
+!.env.example
+
+# OPNsense raw backups (contain hashes/keys) – commit sanitised exports only
+config-*.xml
+!*.sanitized.xml
+
+# ---------------------------------------------------------------
+# Evidence & large files – stored on the shared Drive.
+# Only their SHA-256 goes in forensique/empreintes-sha256.csv
+# ---------------------------------------------------------------
+*.pcap
+*.pcapng
+*.pcap.gz
+*.cap
+evidence/
+captures/
+*.ova
+*.qcow2
+*.vmdk
+*.iso
+
+# Raw logs from lab runs (keep anonymised samples in */samples/)
+*.log
+eve*.json
+!**/samples/eve*.json
+zeek-logs/
+
+# ---------------------------------------------------------------
+# Generated outputs
+# ---------------------------------------------------------------
+soc-ia/outputs/*
+!soc-ia/outputs/.gitkeep
+!soc-ia/outputs/*.example.json
+soc-ia/chroma_db/
+chroma/
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local LLM weights
+*.gguf
+*.safetensors
+models/
+
+# Grafana / Docker runtime data
+monitoring/data/
+grafana-data/
+loki-data/
+
+# LaTeX build artefacts
+rapport/**/*.aux
+rapport/**/*.bbl
+rapport/**/*.blg
+rapport/**/*.fdb_latexmk
+rapport/**/*.fls
+rapport/**/*.log
+rapport/**/*.out
+rapport/**/*.synctex.gz
+rapport/**/*.toc
+
+# draw.io backups
+*.drawio.bkp
+*.drawio.dtmp
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+~$*

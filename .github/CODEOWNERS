@@ -1,0 +1,38 @@
+# Each folder is reviewed by its role owner.
+# TODO: replace @p1-handle ... @p8-handle with real GitHub usernames,
+# then uncomment the lines (invalid handles make GitHub flag this file).
+
+# *                         @p1-handle
+# /docs/00-conventions/     @p1-handle
+# /docs/01-architecture/    @p1-handle
+# /lab/                     @p1-handle
+# /rapport/                 @p1-handle
+# /CONVENTIONS.md           @p1-handle
+
+# /docs/02-pare-feu/        @p2-handle
+# /lab/opnsense/etat-A/     @p2-handle
+# /lab/opnsense/common/     @p2-handle
+
+# /docs/03-segmentation/    @p3-handle
+# /lab/opnsense/etat-B/     @p3-handle
+# /lab/wireguard/           @p3-handle
+
+# /docs/04-ids-ips/         @p4-handle
+# /suricata/config/         @p4-handle
+# /suricata/samples/        @p4-handle
+
+# /docs/05-reponse-auto/    @p5-handle
+# /suricata/rules/          @p5-handle
+# /soar/                    @p5-handle
+
+# /docs/06-validation/      @p6-handle
+# /scenarios/               @p6-handle
+
+# /docs/07-soc-ia/          @p7-handle
+# /soc-ia/                  @p7-handle
+
+# /docs/08-forensique/      @p8-handle
+# /monitoring/              @p8-handle
+# /forensique/              @p8-handle
+
+# /resultats/               @p6-handle @p7-handle
