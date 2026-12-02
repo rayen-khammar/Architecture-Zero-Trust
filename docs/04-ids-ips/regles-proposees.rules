@@ -1,0 +1,68 @@
+# Projet 6 – Zero Trust · P4 · PROPOSITION de règles locales (une par scénario)
+#
+# Propriétaire final : P5 (suricata/rules/p5-local.rules). P5 fixe les seuils
+# définitifs après la phase 1 de P7 (trafic légitime, IPS désactivé).
+# Fichier unique pour les états A et B : seules les variables changent
+# (suricata/config/vars-etat-A.yaml / vars-etat-B.yaml).
+#
+# Conventions :
+#   - SID locaux 1000001–1000999 (CONVENTIONS.md) ; msg préfixé « P4 ».
+#   - priority:1 => éligible à la quarantaine automatique (lu par P5 via
+#     alert.severity = 1) ; priority:2 => notification seulement.
+#   - drop UNIQUEMENT sur les 5 SID de très haute confiance :
+#     1000001, 1000004, 1000005, 1000008, 1000009 (docs/04-ids-ips/02-mode-ids-ips.md).
+#   - Vérifié par : python3 suricata/tools/lint_regles.py docs/04-ids-ips/regles-proposees.rules
+
+# ---------------------------------------------------------------------------
+# A1 – Reconnaissance depuis le WAN (T1046 / T1595.001)
+# ---------------------------------------------------------------------------
+drop tcp $EXTERNAL_NET any -> $HOME_NET ![80,443] (msg:"P4 A1 scan SYN depuis le WAN"; flow:stateless; flags:S,12; detection_filter:track by_src, count 20, seconds 5; classtype:attempted-recon; priority:1; metadata:scenario A1, mitre_technique T1046; sid:1000001; rev:2;)
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"P4 A1 scan NULL"; flow:stateless; flags:0; classtype:attempted-recon; priority:1; metadata:scenario A1, mitre_technique T1046; sid:1000004; rev:1;)
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"P4 A1 scan Xmas"; flow:stateless; flags:FPU,12; classtype:attempted-recon; priority:1; metadata:scenario A1, mitre_technique T1046; sid:1000005; rev:1;)
+
+# ---------------------------------------------------------------------------
+# A2 – Inondation SYN vers le site public (T1498/T1499) – source usurpable :
+#      JAMAIS de quarantaine (un attaquant usurpant 192.168.100.20 ferait isoler
+#      le client légitime). La limitation se fait au pare-feu.
+# ---------------------------------------------------------------------------
+alert tcp any any -> $HTTP_SERVERS [80,443] (msg:"P4 A2 inondation SYN vers le serveur web"; flow:stateless; flags:S,12; threshold:type both, track by_dst, count 500, seconds 1; classtype:attempted-dos; priority:2; metadata:scenario A2, mitre_technique T1498; sid:1000002; rev:1;)
+
+# ---------------------------------------------------------------------------
+# A3 – Tunnel DNS depuis le segment Employés (T1071.004) – SID NOUVEAU proposé
+#      à P5 : aucun SID ne couvrait A3 dans le tableau 5.2 du livrable 1.
+# ---------------------------------------------------------------------------
+alert dns $EMP_NET any -> any any (msg:"P4 A3 requetes DNS a etiquette longue (tunnel DNS ?)"; flow:to_server; dns.query; pcre:"/^[A-Za-z0-9_-]{30,}\./"; threshold:type both, track by_src, count 10, seconds 60; classtype:policy-violation; priority:2; metadata:scenario A3, mitre_technique T1071.004; sid:1000018; rev:1;)
+
+# ---------------------------------------------------------------------------
+# A4 – Mouvement latéral depuis Employés (T1021, T1018) – violations de la
+#      matrice de P3 : un seul SYN suffit (le flux n'est jamais autorisé).
+#      État A : invisible (trafic intra-LAN hors OPNsense) – c'est la faille.
+# ---------------------------------------------------------------------------
+alert tcp $EMP_NET any -> $SRV_NET any (msg:"P4 A4 violation matrice P3 regle 10 Employes vers Serveurs"; flow:stateless; flags:S,12; classtype:policy-violation; priority:1; metadata:scenario A4, mitre_technique T1021; sid:1000003; rev:1;)
+alert icmp $EMP_NET any -> [$SRV_NET,$ADM_NET,$DMZ_NET,!$FW_ADDRS] any (msg:"P4 A4 balayage ICMP depuis Employes"; itype:8; threshold:type both, track by_src, count 3, seconds 10; classtype:network-scan; priority:1; metadata:scenario A4, mitre_technique T1018; sid:1000010; rev:1;)
+alert tcp $EMP_NET any -> [$ADM_NET,$DMZ_NET,$WG_NET] any (msg:"P4 A4 violation matrice P3 Employes vers Admin DMZ ou tunnel"; flow:stateless; flags:S,12; classtype:policy-violation; priority:1; metadata:scenario A4, mitre_technique T1021; sid:1000011; rev:1;)
+
+# ---------------------------------------------------------------------------
+# A5 – Force brute SSH depuis le WAN (T1110) – le pare-feu refuse déjà SSH
+#      hors tunnel ; Suricata (avant le moteur de règles) compte les SYN.
+# ---------------------------------------------------------------------------
+alert tcp $EXTERNAL_NET any -> any 22 (msg:"P4 A5 force brute SSH depuis le WAN"; flow:stateless; flags:S,12; detection_filter:track by_src, count 5, seconds 60; classtype:attempted-admin; priority:1; metadata:scenario A5, mitre_technique T1110; sid:1000006; rev:1;)
+
+# ---------------------------------------------------------------------------
+# A6 – Attaques web vers le seul service exposé (T1190, T1110) – HTTP clair
+#      (port 80) uniquement : en HTTPS le contenu n'est pas visible.
+# ---------------------------------------------------------------------------
+alert http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:"P4 A6 force brute du formulaire web"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/login"; startswith; detection_filter:track by_src, count 10, seconds 60; classtype:attempted-user; priority:1; metadata:scenario A6, mitre_technique T1110; sid:1000007; rev:1;)
+drop http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:"P4 A6 injection SQL dans l URI"; flow:established,to_server; http.uri; pcre:"/(union(\s|\+|\/\*.*?\*\/)+(all(\s|\+)+)?select|'(\s|\+)*or(\s|\+)+'?\d+'?(\s|\+)*=(\s|\+)*'?\d+)/i"; classtype:web-application-attack; priority:1; metadata:scenario A6, mitre_technique T1190; sid:1000008; rev:1;)
+drop http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:"P4 A6 traversee de repertoire"; flow:established,to_server; http.uri.raw; pcre:"/(\.|%2e){2}(\/|%2f|\\|%5c)/i"; classtype:web-application-attack; priority:1; metadata:scenario A6, mitre_technique T1190; sid:1000009; rev:1;)
+
+# ---------------------------------------------------------------------------
+# Machines vitales qui initient un flux interdit – NOTIFICATION seulement
+# (jamais de quarantaine automatique sur une machine vitale : décision opérateur)
+# ---------------------------------------------------------------------------
+alert tcp $DMZ_NET any -> [$EMP_NET,$ADM_NET,$WG_NET] any (msg:"P4 DMZ vers interne (regle 12 de P3) serveur web compromis ?"; flow:stateless; flags:S,12; classtype:policy-violation; priority:2; metadata:scenario N6, mitre_technique T1021; sid:1000012; rev:1;)
+alert tcp $DMZ_NET any -> $SRV_NET !3306 (msg:"P4 DMZ vers Serveurs hors MySQL 3306"; flow:stateless; flags:S,12; classtype:policy-violation; priority:2; metadata:scenario N6, mitre_technique T1021; sid:1000013; rev:1;)
+alert tcp $DMZ_NET any -> $EXTERNAL_NET any (msg:"P4 serveur web initie une connexion vers l exterieur (reverse shell ?)"; flow:stateless; flags:S,12; classtype:trojan-activity; priority:2; metadata:scenario N6, mitre_technique T1059; sid:1000014; rev:1;)
+alert tcp $SQL_SERVERS any -> any any (msg:"P4 N6 la base de donnees initie une connexion TCP (regle 13 de P3)"; flow:stateless; flags:S,12; classtype:policy-violation; priority:2; metadata:scenario N6, mitre_technique T1041; sid:1000015; rev:1;)
+alert udp $SQL_SERVERS any -> any !123 (msg:"P4 N6 la base de donnees initie un flux UDP hors NTP (regle 13 de P3)"; flow:to_server; classtype:policy-violation; priority:2; metadata:scenario N6, mitre_technique T1041; sid:1000016; rev:1;)
+alert tcp $WG_NET any -> any !22 (msg:"P4 N4 flux hors SSH dans le tunnel WireGuard (acces detourne ?)"; flow:stateless; flags:S,12; classtype:policy-violation; priority:2; metadata:scenario N4, mitre_technique T1133; sid:1000017; rev:1;)

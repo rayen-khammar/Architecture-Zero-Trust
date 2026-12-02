@@ -1,0 +1,58 @@
+%YAML 1.1
+---
+# Projet 6 – Zero Trust · P4 (IDS/IPS) · variables Suricata – ÉTAT B (cible Zero Trust)
+#
+# Source des adresses : CONVENTIONS.md (toute modification s'y fait d'abord).
+# Même fichier de règles pour A et B : seules ces variables changent (exigence
+# « Reproductibilité »). Ce fragment est au format suricata.yaml et se charge
+# par `include` (voir suricata/config/README.md, section « Chargement »).
+#
+# Rappel OPNsense : HOME_NET est aussi saisi dans l'interface graphique
+# (Services > Intrusion Detection > Administration > Settings > Home networks) ;
+# la valeur saisie doit être identique à celle-ci.
+
+vars:
+  address-groups:
+    # --- réseaux du labo ---------------------------------------------------
+    HOME_NET: "[10.0.10.0/24,10.0.21.0/24,10.0.22.0/24,10.0.23.0/24,10.0.30.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"          # WAN 192.168.100.0/24 + le reste
+
+    WAN_NET: "192.168.100.0/24"
+    DMZ_NET: "10.0.10.0/24"             # VLAN 10
+    EMP_NET: "10.0.21.0/24"             # VLAN 21 – PC employé 1 (.10) et 2 (.11)
+    SRV_NET: "10.0.22.0/24"             # VLAN 22 – base de données
+    ADM_NET: "10.0.23.0/24"             # VLAN 23 – poste admin
+    WG_NET: "10.0.30.0/24"              # wg0 – admin distant 10.0.30.2
+
+    # --- machines ------------------------------------------------------------
+    HTTP_SERVERS: "10.0.10.10"
+    SQL_SERVERS: "10.0.22.50"
+    ADMIN_HOSTS: "[10.0.23.100,10.0.30.2]"
+    FW_ADDRS: "[192.168.100.1,10.0.10.1,10.0.21.1,10.0.22.1,10.0.23.1,10.0.30.1]"
+    DNS_SERVERS: "$FW_ADDRS"            # OPNsense = DNS et NTP de tout le labo
+
+    # --- groupes standard attendus par ET Open (sans objet dans le labo) -----
+    SMTP_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    AIM_SERVERS: "$EXTERNAL_NET"
+    DC_SERVERS: "$HOME_NET"
+    DNP3_SERVER: "$HOME_NET"
+    DNP3_CLIENT: "$HOME_NET"
+    MODBUS_CLIENT: "$HOME_NET"
+    MODBUS_SERVER: "$HOME_NET"
+    ENIP_CLIENT: "$HOME_NET"
+    ENIP_SERVER: "$HOME_NET"
+
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: "1521"
+    SSH_PORTS: "22"
+    DNP3_PORTS: "20000"
+    MODBUS_PORTS: "502"
+    FILE_DATA_PORTS: "[$HTTP_PORTS,110,143]"
+    FTP_PORTS: "21"
+    GENEVE_PORTS: "6081"
+    VXLAN_PORTS: "4789"
+    TEREDO_PORTS: "3544"
+    MYSQL_PORTS: "3306"

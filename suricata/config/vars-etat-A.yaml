@@ -1,0 +1,61 @@
+%YAML 1.1
+---
+# Projet 6 – Zero Trust · P4 (IDS/IPS) · variables Suricata – ÉTAT A (périmétrique)
+#
+# Mêmes noms de variables qu'en état B pour que le fichier de règles soit
+# unique. En état A il n'y a ni segments internes ni wg0 :
+#   - EMP_NET / SRV_NET / ADM_NET désignent des MACHINES du LAN unique ;
+#   - WG_NET pointe vers la plage réservée 10.0.30.0/24, inutilisée en A : les
+#     règles qui l'utilisent ne se déclenchent donc jamais (variable obligatoire,
+#     sinon Suricata refuse de charger la règle).
+#
+# Angle mort assumé : le trafic interne au LAN (ex. PC employé 2 -> BD) ne
+# traverse pas OPNsense ; les règles EMP_NET -> SRV_NET ne peuvent pas le voir.
+# C'est la faille que l'état B corrige (cf. docs/04-ids-ips/01-placement.md).
+
+vars:
+  address-groups:
+    # --- réseaux du labo ---------------------------------------------------
+    HOME_NET: "[10.0.10.0/24,10.0.20.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+    WAN_NET: "192.168.100.0/24"
+    DMZ_NET: "10.0.10.0/24"
+    LAN_NET: "10.0.20.0/24"
+    EMP_NET: "[10.0.20.10,10.0.20.11]"   # PC employé 1 et 2
+    SRV_NET: "10.0.20.50"                # base de données
+    ADM_NET: "10.0.20.100"               # poste admin
+    WG_NET: "10.0.30.0/24"               # réservé, inutilisé en état A
+
+    # --- machines ------------------------------------------------------------
+    HTTP_SERVERS: "10.0.10.10"
+    SQL_SERVERS: "10.0.20.50"
+    ADMIN_HOSTS: "10.0.20.100"
+    FW_ADDRS: "[192.168.100.1,10.0.10.1,10.0.20.1]"
+    DNS_SERVERS: "$FW_ADDRS"
+
+    # --- groupes standard attendus par ET Open -------------------------------
+    SMTP_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    AIM_SERVERS: "$EXTERNAL_NET"
+    DC_SERVERS: "$HOME_NET"
+    DNP3_SERVER: "$HOME_NET"
+    DNP3_CLIENT: "$HOME_NET"
+    MODBUS_CLIENT: "$HOME_NET"
+    MODBUS_SERVER: "$HOME_NET"
+    ENIP_CLIENT: "$HOME_NET"
+    ENIP_SERVER: "$HOME_NET"
+
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: "1521"
+    SSH_PORTS: "22"
+    DNP3_PORTS: "20000"
+    MODBUS_PORTS: "502"
+    FILE_DATA_PORTS: "[$HTTP_PORTS,110,143]"
+    FTP_PORTS: "21"
+    GENEVE_PORTS: "6081"
+    VXLAN_PORTS: "4789"
+    TEREDO_PORTS: "3544"
+    MYSQL_PORTS: "3306"

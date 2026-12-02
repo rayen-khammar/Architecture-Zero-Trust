@@ -28,7 +28,7 @@ Full conventions: [`CONVENTIONS.md`](CONVENTIONS.md).
 |---|---|---|
 | `docs/` | Design deliverables per role (`0X-*/`, diagrams as `.drawio` + `.svg`) | P1–P8 |
 | `lab/` | Hypervisor, VM setup, OPNsense configs (état A / B), WireGuard templates | P1, P2, P3 |
-| `suricata/` | Suricata configuration, local rules, eve.json samples | P4, P5 |
+| `suricata/` | Suricata configuration, local rules, eve.json samples, P4 tools (config check, eve.json contract, health, perf) | P4, P5 |
 | `soar/` | Automatic response / quarantine script (`reponse_auto.py`) | P5 |
 | `scenarios/` | Nominal, attack and failure scenarios + ground truth | P6 |
 | `soc-ia/` | KPI engine (`evaluateur_kpi.py`) and RAG SOC assistant (`assistant_soc.py`) | P7 |
