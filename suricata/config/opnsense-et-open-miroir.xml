@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Projet 6 – P4 · miroir LOCAL des 5 catégories ET Open retenues (labo sans Internet).
+  Installé par installer_p4.sh dans /usr/local/opnsense/scripts/suricata/metadata/rules/.
+  L'archive emerging.rules.tar.gz est préparée sur une machine connectée par
+  suricata/tools/miroir_et_open.sh (source : rules.emergingthreats.net/open/suricata-8.0)
+  puis servie sur 127.0.0.1:8000 pendant « configctl ids update ».
+  Noms cibles préfixés « etmiroir- » pour ne pas entrer en conflit avec et-open.xml.
+-->
+<ruleset documentation_url="https://rules.emergingthreats.net/open/suricata-8.0/">
+    <location url="http://127.0.0.1:8000/emerging.rules.tar.gz" prefix="ET open (miroir P4)"/>
+    <files>
+        <file description="emerging-scan" url="inline::rules/emerging-scan.rules">etmiroir-emerging-scan.rules</file>
+        <file description="emerging-dos" url="inline::rules/emerging-dos.rules">etmiroir-emerging-dos.rules</file>
+        <file description="emerging-web_server" url="inline::rules/emerging-web_server.rules">etmiroir-emerging-web_server.rules</file>
+        <file description="emerging-exploit" url="inline::rules/emerging-exploit.rules">etmiroir-emerging-exploit.rules</file>
+        <file description="emerging-info (ex-emerging-policy)" url="inline::rules/emerging-info.rules">etmiroir-emerging-info.rules</file>
+    </files>
+</ruleset>

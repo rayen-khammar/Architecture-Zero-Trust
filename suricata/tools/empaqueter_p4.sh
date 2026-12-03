@@ -10,7 +10,8 @@ RACINE="$(cd "$(dirname "$0")/../.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-cp "$RACINE"/suricata/tools/*.py "$RACINE"/suricata/tools/*.sh "$TMP"/
+cp "$RACINE"/suricata/tools/*.py "$RACINE"/suricata/tools/*.sh "$RACINE"/suricata/tools/*.php "$TMP"/
+cp "$RACINE"/suricata/config/opnsense-et-open-miroir.xml "$TMP"/
 cp "$RACINE"/suricata/config/*.yaml "$TMP"/
 mkdir -p "$TMP/rules"
 if [ -f "$RACINE/suricata/rules/p5-local.rules" ]; then
