@@ -20,6 +20,7 @@
 # /docs/04-ids-ips/         @p4-handle
 # /suricata/config/         @p4-handle
 # /suricata/samples/        @p4-handle
+# /suricata/tools/          @p4-handle
 
 # /docs/05-reponse-auto/    @p5-handle
 # /suricata/rules/          @p5-handle

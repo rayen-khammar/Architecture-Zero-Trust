@@ -1,0 +1,53 @@
+%YAML 1.1
+---
+# Projet 6 – Zero Trust · P4 (IDS/IPS) · sortie eve.json de RÉFÉRENCE
+#
+# Ce bloc décrit ce que le suricata.yaml effectif d'OPNsense DOIT contenir pour
+# respecter le contrat eve.json (docs/04-ids-ips/05-contrat-eve-json.md).
+# OPNsense régénère suricata.yaml depuis ses modèles à chaque « Apply » : on ne
+# l'édite pas à la main. Procédure : régler ce qui existe dans l'interface
+# graphique, puis contrôler le fichier généré avec
+#   suricata/tools/verifier_config_opnsense.sh
+# Ce qui manque est ajouté par custom.yaml (voir suricata/config/README.md).
+
+# Statistiques internes : un événement « stats » toutes les 8 s.
+# La supervision (P8) déclare Suricata en panne après 30 s sans « stats ».
+stats:
+  enabled: yes
+  interval: 8
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular            # P5 lit le fichier en direct ; P8 l'expédie
+      filename: eve.json           # /var/log/suricata/eve.json sur OPNsense
+      # Clé de jointure Suricata <-> Zeek (demande de P8). Graine 0 = défaut Zeek.
+      community-id: true
+      community-id-seed: 0
+      types:
+        - alert:
+            metadata: yes          # inclut flow_id/app_proto et métadonnées de règle
+            tagged-packets: no
+            payload: no            # pas de charge utile dans les journaux (données du labo)
+            http-body: no
+        - anomaly:
+            enabled: yes
+        - http:
+            extended: yes
+        - dns
+        - tls:
+            extended: yes          # sni, version, ja3/ja3s (+ ja4 si disponible)
+        - ssh
+        - flow                     # un événement par flux terminé (P7, P8)
+        - stats:
+            totals: yes
+            threads: no
+            deltas: no
+
+# Empreintes TLS : JA3 activé ; JA4 seulement si la version de Suricata
+# d'OPNsense le supporte (Suricata >= 7.0.4/8). Laisser commenté sinon.
+app-layer:
+  protocols:
+    tls:
+      ja3-fingerprints: yes
+      # ja4-fingerprints: yes
