@@ -13,7 +13,9 @@ Dans OPNsense : *Services → Intrusion Detection → Administration → Downloa
 | `emerging-dos.rules` | ET open/emerging-dos | A2 (inondation SYN), F2 | alert |
 | `emerging-web_server.rules` | ET open/emerging-web_server | A6 (SQLi, traversée, force brute web) | alert |
 | `emerging-exploit.rules` | ET open/emerging-exploit | A6, serveur web compromis | alert |
-| `emerging-policy.rules` | ET open/emerging-policy | A3 (tunnel DNS, usages anormaux), N1–N7 (bruit) | alert |
+| `emerging-info.rules` | ET open/emerging-info | A3 (tunnel DNS, usages anormaux), N1–N7 (bruit) | alert |
+
+> **Suricata 8 / OPNsense 26.7** : ET a supprimé `emerging-policy` (règles fusionnées dans `emerging-info`, préfixe `ET INFO`). `emerging-info` la remplace donc, et sort de la liste des exclusions ci-dessous. Labo sans Internet : les 5 fichiers sont servis en local par `installer_p4.sh regles` (miroir `suricata/config/opnsense-et-open-miroir.xml`, noms `etmiroir-*.rules`, ET Open version 11347).
 
 **Toutes les règles ET Open restent en `alert`** : leur taux de faux positifs sur le labo est inconnu. Seules les signatures locales listées dans [`docs/04-ids-ips/02-mode-ids-ips.md`](../../docs/04-ids-ips/02-mode-ids-ips.md) passent en `drop`. Dans OPNsense, ne **pas** créer de politique (onglet *Policy*) qui change l'action d'une catégorie ET Open en `drop`.
 
@@ -22,11 +24,17 @@ Dans OPNsense : *Services → Intrusion Detection → Administration → Downloa
 | Catégorie | Pourquoi exclue |
 |---|---|
 | `emerging-malware`, `emerging-trojan`, `emerging-mobile_malware`, `emerging-phishing` | Pas de logiciel malveillant réel dans le labo ; bruit et charge CPU pour rien |
-| `emerging-info`, `emerging-hunting` | Très bavardes : gonflent le FPR mesuré par P7 sans valeur pour les scénarios |
+| `emerging-hunting` | Très bavarde : gonflent le FPR mesuré par P7 sans valeur pour les scénarios |
 | `emerging-dns` | Optionnelle : la détection du tunnel DNS (A3) est assurée par la règle locale proposée 1000018. À activer seulement si P6 veut comparer |
 | `emerging-web_client`, `emerging-games`, `emerging-chat`… | Hors du périmètre des scénarios |
 
 Ajouter une catégorie = modifier ce fichier **et** refaire la phase 1 de P7 (trafic légitime sans IPS) pour mesurer son FPR.
+
+## 2 bis. Signatures ET Open désactivées (faux positifs mesurés)
+
+| SID | Signature | Mesure | Décision |
+|---|---|---|---|
+| 2002825 | ET INFO POSSIBLE Web Crawl using Curl | 1 alerte sur les 20 visites légitimes du client externe (N1, 2026-12-03) : le client du labo utilise curl | désactivée (`SIDS_DESACTIVES` dans `installer_p4.sh`) |
 
 ## 3. Règles locales
 

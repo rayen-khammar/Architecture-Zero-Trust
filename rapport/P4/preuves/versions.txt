@@ -1,0 +1,2 @@
+OPNsense 26.7 (amd64)
+This is Suricata version 8.0.6 RELEASE

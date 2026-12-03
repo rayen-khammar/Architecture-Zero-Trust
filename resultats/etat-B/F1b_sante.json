@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-03T23:18:29.207+00:00", "event_type": "suricata_sante", "etat": "PANNE", "dernier_stats": "2026-12-03T23:17:57.945109+00:00", "ecart_s": 31.263, "seuil_s": 30.0}
+{"timestamp": "2026-12-03T23:19:33.244+00:00", "event_type": "suricata_sante", "etat": "RETABLI", "dernier_stats": "2026-12-03T23:19:33.170941+00:00", "duree_panne_s": 95.225832}

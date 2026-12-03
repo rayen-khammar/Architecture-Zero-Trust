@@ -1,0 +1,6 @@
+/root/p4-preuves/eve-tests-B.json : 1022 ligne(s)
+  événements : alert=252, dns=306, drop=186, flow=241, http=20, stats=17
+  alertes par SID : 1000001=178, 1000003=2, 1000004=2, 1000005=2, 1000006=5, 1000008=1, 1000009=1, 1000010=1, 1000011=2, 1000016=56, 1000018=1, 2049400=1
+  alertes par action : {'allowed': 68, 'blocked': 184}
+  kernel_drops ajoutés pendant la période : 0
+  CONFORME

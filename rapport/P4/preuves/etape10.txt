@@ -1,0 +1,23 @@
+== Suricata – état B – 2026-12-03T22:31:59+0000 ==
+OK     Suricata actif (pid 62093)
+OK     mode IPS (netmap)
+OK     em0 : CRC/TSO/LRO désactivés
+OK     em1 : CRC/TSO/LRO désactivés
+OK     em2 : CRC/TSO/LRO désactivés
+OK     em3 : CRC/TSO/LRO désactivés
+OK     em4 : CRC/TSO/LRO désactivés
+AVERT  wg0 absent (WireGuard non configuré) : 5 interfaces attendues au lieu de 6
+OK     5 interface(s) inspectée(s) (attendu 5 en état B) : em0 em1 em2 em3 em4
+OK     community-id activé
+OK     eve type alert
+OK     eve type flow
+OK     eve type tls
+OK     eve type stats
+OK     JA3 activé
+OK     variable EMP_NET = 10.0.21.0/24
+OK     variable SRV_NET = 10.0.22.0/24
+OK     variable SQL_SERVERS = 10.0.22.50
+OK     événement stats récent (< 30 s)
+OK     5000 dernières lignes conformes au contrat eve.json
+== 0 échec(s) ==
+{"etat": "SAIN", "dernier_stats": "2026-12-03T22:31:55.575724+00:00", "ecart_s": 4.125, "kernel_drops": 0}
