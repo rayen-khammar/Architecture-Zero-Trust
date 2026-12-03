@@ -2,6 +2,8 @@
 
 P4 conçoit la brique de détection : **Suricata, logiciel d'OPNsense, inspecte le trafic de toutes les interfaces, écrit les alertes dans eve.json et bloque en ligne les attaques les plus sûres.** Les règles par attaque, leurs seuils définitifs et la quarantaine automatique sont du ressort de P5.
 
+> 👉 **Mise en place dans le labo : suivre [`GUIDE-P3-PAS-A-PAS.md`](GUIDE-P3-PAS-A-PAS.md)** (17 étapes, chacune avec son résultat attendu et son dépannage).
+
 Document de rôle d'origine : [`docs/pdf/P4-detection-IDS-IPS-Suricata.pdf`](../pdf/P4-detection-IDS-IPS-Suricata.pdf).
 
 ## Contenu
@@ -17,6 +19,7 @@ Document de rôle d'origine : [`docs/pdf/P4-detection-IDS-IPS-Suricata.pdf`](../
 | 7 | [`07-performance.md`](07-performance.md) | ΔRTT, débit, CPU/RAM avec et sans IPS | 8.3 |
 | 8 | [`08-regles-par-scenario.md`](08-regles-par-scenario.md) + [`regles-proposees.rules`](regles-proposees.rules) | une règle par scénario, commandes de déclenchement | 4.3, 7.3 |
 | 9 | [`09-limites-et-coherence.md`](09-limites-et-coherence.md) | limites, menaces à la validité, points de cohérence | 9 |
+| ▶ | [`GUIDE-P3-PAS-A-PAS.md`](GUIDE-P3-PAS-A-PAS.md) | **guide d'exécution dans le labo** (pour P3) | 4.3 (preuves) |
 
 Texte des sections du rapport : [`rapport/sections/2.3-ids-ips.md`](../../rapport/sections/2.3-ids-ips.md), [`rapport/sections/4.3-deploiement-suricata.md`](../../rapport/sections/4.3-deploiement-suricata.md).
 

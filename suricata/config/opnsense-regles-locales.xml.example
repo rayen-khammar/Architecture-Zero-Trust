@@ -7,16 +7,17 @@
   puis : Services > Intrusion Detection > Administration > Download
          -> la ligne « projet6/p5-local.rules » apparaît : l'activer, Download & Update Rules.
 
-  Le fichier de règles est servi par HTTP depuis une machine du labo, par exemple
-  depuis le poste admin (le pare-feu initie la connexion) :
-      cd <dépôt>/suricata/rules && python3 -m http.server 8000 --bind 10.0.23.100
+  Le fichier de règles est servi par HTTP sur OPNsense lui-même (127.0.0.1:8000),
+  le temps du téléchargement : c'est ce que fait automatiquement
+      sh installer_p4.sh regles
+  (aucun flux réseau à ouvrir dans la matrice).
 
   Schéma repris des fichiers de métadonnées livrés avec OPNsense (ex. et-open.xml) :
   le comparer à ceux du même dossier sur la version installée avant usage.
   Propriétaire du fichier de règles : P5.
 -->
 <ruleset documentation_url="https://github.com/rayen-khammar/Architecture-Zero-Trust">
-    <location url="http://10.0.23.100:8000/" prefix="projet6"/>
+    <location url="http://127.0.0.1:8000/" prefix="projet6"/>
     <files>
         <file description="Projet 6 – règles locales (SID 1000001-1000999)">p5-local.rules</file>
     </files>

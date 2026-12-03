@@ -11,10 +11,13 @@ Python : **bibliothèque standard uniquement** (pas de pip sur OPNsense), Python
 | `community_id.py proto src sport dst dport` | partout | Community ID v1 (jointure Suricata ↔ Zeek pour P8) |
 | `mesure_perf.sh <A\|B> <condition> [N]` | client externe | RTT ICMP, poignée de main TCP, TTFB, débit → `resultats/performance/` |
 | `collecter_charge.sh <A\|B> <condition> <durée>` | OPNsense | CPU, mémoire, CPU/RSS de Suricata, `kernel_drops` chaque seconde |
+| `empaqueter_p4.sh` | ton PC | crée `p4.tar.gz` (outils + config + règles) à copier sur OPNsense |
+| `installer_p4.sh config A\|B [--eve] · regles · etat · annuler` | OPNsense | compose et installe `custom.yaml`, publie les règles locales pour l'onglet Download, vérifie, annule |
+| `test_detection.sh legitime\|wan\|employe` | client externe / attaquant / PC employé 2 | test rapide : une attaque par règle importante (labo isolé) |
 | `generer_echantillons.py` | poste de travail | régénère `suricata/samples/*.sample.json` |
 | `eve_contrat.py` | (module) | définition du contrat, partagée par les outils et les tests |
 
-Copie sur OPNsense : `scp suricata/tools/*.py suricata/tools/*.sh suricata/config/*.yaml root@<opnsense>:/root/p4/`.
+Copie sur OPNsense : `sh suricata/tools/empaqueter_p4.sh` puis `scp p4.tar.gz root@<opnsense>:/root/` et `tar -xzf /root/p4.tar.gz -C /root/p4` (détail : `docs/04-ids-ips/GUIDE-P3-PAS-A-PAS.md`).
 
 ## Tests
 

@@ -4,6 +4,8 @@
 > Fichiers : [`suricata/config/`](../../suricata/config/) · contrôle : `suricata/tools/verifier_config_opnsense.sh`.
 > Prérequis : OPNsense installé et l'état A (P2) ou B (P3) configuré, NTP actif sur OPNsense.
 
+> **Version courte et automatisée** : [`GUIDE-P3-PAS-A-PAS.md`](GUIDE-P3-PAS-A-PAS.md). `suricata/tools/installer_p4.sh` fait les étapes 4 et 5 ci-dessous. Ce document-ci explique le détail de ce qu'il fait.
+
 Chaque étape se termine par une **preuve** à conserver (capture d'écran ou sortie de commande) dans `resultats/` ou en annexe du rapport.
 
 ## Étape 0 – Noter les versions
@@ -71,7 +73,7 @@ sh /root/p4/verifier_config_opnsense.sh $ETAT --test
 
 ## Étape 5 – Règles locales (avec P5)
 
-OPNsense charge des jeux de règles décrits par un fichier XML de métadonnées dans `/usr/local/opnsense/scripts/suricata/metadata/rules/`. Modèle : [`suricata/config/opnsense-regles-locales.xml.example`](../../suricata/config/opnsense-regles-locales.xml.example). Le fichier `p5-local.rules` est servi par HTTP depuis une machine du labo, puis il apparaît dans *Download* comme les catégories ET Open.
+OPNsense charge des jeux de règles décrits par un fichier XML de métadonnées dans `/usr/local/opnsense/scripts/suricata/metadata/rules/`. Modèle : [`suricata/config/opnsense-regles-locales.xml.example`](../../suricata/config/opnsense-regles-locales.xml.example). Le fichier `p5-local.rules` est servi par HTTP sur OPNsense lui-même (127.0.0.1:8000, `installer_p4.sh regles`), puis il apparaît dans *Download* comme les catégories ET Open.
 
 Avant chargement : `python3 suricata/tools/lint_regles.py suricata/rules/p5-local.rules` (0 erreur). Après chargement : `verifier_config_opnsense.sh --test` (`suricata -T` valide règles + variables).
 
