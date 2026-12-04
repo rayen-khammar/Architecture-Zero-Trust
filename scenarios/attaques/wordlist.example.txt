@@ -1,0 +1,10 @@
+123456
+password
+admin
+azerty
+letmein
+qwerty
+root
+toor
+changeme
+welcome
