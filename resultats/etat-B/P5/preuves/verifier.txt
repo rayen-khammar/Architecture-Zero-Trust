@@ -1,0 +1,10 @@
+OK    table pf QUARANTAINE
+OK    2 regles pf referencent <QUARANTAINE>
+OK    0a/0b avant toute regle pass quick utilisateur
+OK    api.key (600)
+OK    opnsense-ca.pem
+   API alias_util/list : 0 entree(s)
+OK    API joignable avec la cle reponse-auto
+OK    service reponse_auto actif
+   dernier evenement : {"timestamp": "2026-12-04T17:49:56.735125+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+0 ECHEC(S)

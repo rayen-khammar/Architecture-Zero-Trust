@@ -4,7 +4,8 @@
 Tourne sur le pare-feu OPNsense. Lit eve.json de Suricata en direct et, sur une
 alerte grave, met la source en quarantaine via l'API OPNsense :
   1. ajout de l'IP dans l'alias externe QUARANTAINE (table pf, sans rechargement) ;
-  2. suppression des etats deja ouverts par cette IP (sinon la table d'etats les laisse passer).
+  2. suppression des etats deja ouverts par cette IP (sinon la table d'etats les laisse passer) :
+     query_states puis del_state, correspondance exacte de l'adresse.
 Chaque decision est journalisee en JSON, une ligne par evenement, pour la mesure du MTTR et l analyse forensique.
 
 Bibliotheque standard uniquement (pas de pip sur OPNsense).
@@ -31,7 +32,7 @@ ALIAS = "QUARANTAINE"
 
 SID_QUARANTAINE = {1000001, 1000003, 1000004, 1000005, 1000006,
                    1000007, 1000008, 1000009, 1000010, 1000011}
-SID_NOTIFICATION = {1000002, 1000012, 1000013, 1000014, 1000015, 1000016, 1000017}
+SID_NOTIFICATION = {1000002, 1000012, 1000013, 1000014, 1000015, 1000016, 1000017, 1000018}
 
 # Jamais de quarantaine : pare-feu, serveurs, admin, tunnel, client externe (porte l'admin distant).
 LISTE_BLANCHE = {ipaddress.ip_address(a) for a in (
@@ -48,6 +49,32 @@ ESSAIS_API = 3
 PAUSES_API = (0.5, 1.0, 2.0)
 SILENCE_JOURNAL = 60         # une seule ligne par (evenement, ip, sid) et par minute
 PERIODE_MAINTENANCE = 30     # levees expirees + battement de coeur
+
+CONFIG = "/usr/local/etc/reponse_auto/config.json"     # facultatif : remplace les valeurs ci-dessus
+
+
+def charger_config(chemin=CONFIG):
+    """Applique config.json (voir soar/config.example.json). Fichier absent : valeurs par defaut."""
+    global API, ALIAS, SID_QUARANTAINE, SID_NOTIFICATION, LISTE_BLANCHE, RESEAUX_INTERNES
+    global TTL_WAN, MAX_PAR_MINUTE
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            c = json.load(f)
+    except FileNotFoundError:
+        return False
+    API = c.get("api", API)
+    ALIAS = c.get("alias", ALIAS)
+    TTL_WAN = int(c.get("ttl_wan_s", TTL_WAN))
+    MAX_PAR_MINUTE = int(c.get("max_quarantaines_par_minute", MAX_PAR_MINUTE))
+    if "sid_quarantaine" in c:
+        SID_QUARANTAINE = {int(x) for x in c["sid_quarantaine"]}
+    if "sid_notification" in c:
+        SID_NOTIFICATION = {int(x) for x in c["sid_notification"]}
+    if "liste_blanche" in c:
+        LISTE_BLANCHE = {ipaddress.ip_address(a) for a in c["liste_blanche"]}
+    if "reseaux_internes" in c:
+        RESEAUX_INTERNES = [ipaddress.ip_network(n) for n in c["reseaux_internes"]]
+    return True
 
 
 # ------------------------------------------------------------------ outils
@@ -118,13 +145,27 @@ def api_avec_essais(chemin, donnees):
     raise derniere
 
 
+def couper_etats(ip):
+    """Supprime les etats pf deja ouverts par/vers ip (sinon ils continuent de passer malgre l'alias).
+
+    Verifie sur OPNsense 26.7 : kill_states ne convient pas, son filtre est nettoye par l'API
+    ('/' et ':' retires) et devient une recherche de texte (192.168.100.10 couperait aussi .100 a .109).
+    On liste donc les etats, on garde les correspondances EXACTES, puis on les supprime un par un."""
+    r = api_avec_essais("/diagnostics/firewall/query_states", {"searchPhrase": ip, "rowCount": 1000})
+    n = 0
+    for e in r.get("rows", []):
+        if ip in (e.get("src_addr"), e.get("dst_addr"), e.get("nat_addr")) and "/" in str(e.get("id", "")):
+            etat_id, createur = e["id"].split("/", 1)
+            api_avec_essais(f"/diagnostics/firewall/del_state/{etat_id}/{createur}", {})
+            n += 1
+    return n
+
+
 def isoler(ip):
     r = api_avec_essais(f"/firewall/alias_util/add/{ALIAS}", {"address": ip})
     if r.get("status") != "done":
         raise RuntimeError(f"alias_util/add : {r}")
-    # Point d'API a verifier sur la version d'OPNsense du labo (Diagnostics > Firewall > States).
-    r2 = api_avec_essais("/diagnostics/firewall/kill_states", {"filter": ip})
-    return r2.get("dropped_states")
+    return couper_etats(ip)
 
 
 def liberer(ip):
@@ -270,6 +311,7 @@ def main():
     os.makedirs(os.path.dirname(JOURNAL), exist_ok=True)
     os.makedirs(os.path.dirname(ETAT), exist_ok=True)
     syslog.openlog("reponse_auto", 0, syslog.LOG_LOCAL5)
+    charger_config()
     initialiser_api()                     # cle ou CA absente : arret immediat, visible par daemon
     etat, recents = charger_etat(), []
     for ip in etat:                       # la table pf est videe au redemarrage : on reapplique

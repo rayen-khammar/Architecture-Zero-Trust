@@ -6,7 +6,9 @@ Toutes les valeurs chiffrées sont recalculées à la génération :
   - décisions du script : rejeu de ce fichier dans soar/reponse_auto.py (soar/tests/rejouer_eve.py),
     journal écrit dans resultats/etat-B/P5_rejeu_reponse.json ;
   - tests : soar/tests (unittest), exécutés pendant la génération ;
-  - coût de traitement : mesuré pendant la génération (poste qui génère le rapport).
+  - coût de traitement : mesuré pendant la génération (poste qui génère le rapport) ;
+  - mesures en laboratoire : resultats/etat-B/P5/mttr.csv (campagne P5 sur OPNsense 26.7, 4 décembre 2026,
+    produit par soar/tests/campagne_labo_p5.sh puis soar/tests/resumer_preuves.py).
 
     python rapport/P5/figures_p5.py && python rapport/P5/generer_rapport_p5.py
     -> rapport/P5/Rapport_P5_Regles-Suricata_Reponse-automatique.pdf
@@ -14,6 +16,8 @@ Toutes les valeurs chiffrées sont recalculées à la génération :
 from __future__ import annotations
 
 import argparse
+import csv
+import statistics
 import io
 import json
 import platform
@@ -170,7 +174,7 @@ ap.add_argument("--eve", default=str(RES / "etat-B" / "eve-tests-B.json"),
 ARGS = ap.parse_args()
 
 SID_Q = {1000001, 1000003, 1000004, 1000005, 1000006, 1000007, 1000008, 1000009, 1000010, 1000011}
-SID_N = {1000002, 1000012, 1000013, 1000014, 1000015, 1000016, 1000017}
+SID_N = {1000002, 1000012, 1000013, 1000014, 1000015, 1000016, 1000017, 1000018}
 
 
 def ts(s):
@@ -196,6 +200,7 @@ SEV = {e["alert"]["signature_id"]: e["alert"]["severity"] for e in ALERTES}
 
 N_EVT, API, ETAT, JOURNAL = rejouer_eve.rejouer(ARGS.eve, RES / "etat-B" / "P5_rejeu_reponse.json")
 DEC = Counter(l["evenement"] for l in JOURNAL)
+N_NOTIF_BD = sum(1 for l in JOURNAL if l["evenement"] == "notification" and l.get("ip") == "10.0.22.50")
 QUAR = [l for l in JOURNAL if l["evenement"] == "quarantaine"]
 T_Q = {l["ip"]: ts(l["t_alerte"]) for l in QUAR}
 APPELS = Counter(c for c, _ in API.appels)
@@ -226,6 +231,14 @@ SAUTES = {t.id().split(".")[-1] for t, _ in _res.skipped}
 ECHOUES = {t.id().split(".")[-1] for t, _ in _res.failures + _res.errors}
 SYSTEME = f"{platform.system()} {platform.release()}, Python {platform.python_version()}"
 PERF = rejouer_eve.mesurer(ARGS.eve)
+
+
+# mesures en laboratoire (campagne P5, OPNsense 26.7)
+_CSV = RES / "etat-B" / "P5" / "mttr.csv"
+LABO = list(csv.DictReader(_CSV.open(encoding="utf-8"))) if _CSV.exists() else []
+MTTR = [float(x) for l in LABO for x in l["mttr_ms"].split(";") if x]
+LABO_STATS = ({"n": len(MTTR), "med": statistics.median(MTTR), "min": min(MTTR), "max": max(MTTR),
+               "moy": statistics.mean(MTTR)} if MTTR else None)
 
 
 def statut(nom):
@@ -273,20 +286,23 @@ def page_de_titre():
     H.append(Spacer(1, 12))
     resume = (
         "Cet article présente la contribution du module P5 : les règles Suricata propres au projet et la réponse "
-        "automatique qui met en quarantaine la source d’une attaque. Dix-sept règles locales couvrent quatorze "
+        "automatique qui met en quarantaine la source d’une attaque. Dix-huit règles locales couvrent quinze "
         "attaques, de la reconnaissance depuis le WAN au mouvement latéral et aux flux interdits initiés par les "
         "serveurs ; cinq seulement sont en <i>drop</i>. Un script Python, limité à la bibliothèque standard et "
         "exécuté dans OPNsense, lit eve.json en direct et isole la source par deux appels à l’API (alias externe "
         "QUARANTAINE, suppression des états), protégé par cinq garde-fous : liste blanche, aucune quarantaine "
         "sur une source usurpable, disjoncteur, idempotence et levée automatique des sources du WAN. La "
-        "quarantaine n’ayant pas encore été activée dans le laboratoire, la validation repose sur les "
-        f"{N_EVT} événements réels de la campagne de P4, rejoués dans le script avec une API simulée, et sur "
-        f"{N_TESTS} tests. Sur les {len(ALERTES)} alertes réelles, le script décide {DEC['quarantaine']} "
+        f"validation combine {N_TESTS} tests, le rejeu des {N_EVT} événements réels de la campagne de P4 avec "
+        f"une API simulée, puis une campagne de {len(LABO)} tests sur OPNsense 26.7 avec la quarantaine active. Sur les {len(ALERTES)} alertes réelles, le script décide {DEC['quarantaine']} "
         f"quarantaines (l’attaquant dès l’injection SQL, le PC employé 2 dès sa première tentative vers la base "
         f"de données) au prix de {sum(APPELS.values())} appels d’API, résume {PAR_SID.get(1000016, 0)} alertes "
-        f"de la base de données en {DEC['notification']} notifications et n’isole aucune machine vitale. Le "
-        f"traitement d’une ligne prend moins de {PERF['p99_us']:.0f} µs (99<super>e</super> centile). Le MTTR "
-        "réel reste à mesurer dans le laboratoire."
+        f"de la base de données en {N_NOTIF_BD} notifications et n’isole aucune machine vitale. Le "
+        f"traitement d’une ligne prend moins de {PERF['p99_us']:.0f} µs (99<super>e</super> centile). "
+        + (f"En laboratoire, le MTTR mesuré, de l’alerte au blocage effectif, a une médiane de "
+           f"{LABO_STATS['med']:.0f} ms ({LABO_STATS['min']:.0f} à {LABO_STATS['max']:.0f} ms sur "
+           f"{LABO_STATS['n']} quarantaines) ; le script résiste à son arrêt brutal, à la rotation d’eve.json, à "
+           "une panne de l’API et au redémarrage du pare-feu." if LABO_STATS else
+           "Le MTTR réel reste à mesurer dans le laboratoire.")
     )
     t = Table([[Paragraph("<b>Résumé</b>", S["centre"])], [Paragraph(resume, S["corps"])],
                [Paragraph("<b>Mots-clés :</b> Suricata ; règles de détection ; réponse automatique ; SOAR ; "
@@ -350,7 +366,7 @@ def conception():
       "sert aux états A et B, seules les variables changent. Le tableau 1 donne, pour chaque attaque, la "
       "signature, l’action de Suricata et la réponse automatique : <b>Q</b> pour la quarantaine de la source, "
       "<b>N</b> pour une notification seule.")
-    tableau("Attaques couvertes, règles locales et réponse (SID 1000001–1000017).",
+    tableau("Attaques couvertes, règles locales et réponse (SID 1000001–1000018).",
             ["#", "Attaque (outil)", "SID", "Action Suricata", "Rép.", "ATT&CK [6]"],
             [["1", "Scan SYN depuis le WAN (nmap -sS)", "1000001", "drop dès 20 SYN en 5 s", "Q", "T1046"],
              ["2", "Scans NULL / Xmas (nmap -sN / -sX)", "1000004–05", "drop au 1<super>er</super> paquet", "Q",
@@ -368,7 +384,9 @@ def conception():
              ["11", "Serveur web compromis vers l’interne", "1000012–13", "alert (règle 12)", "N", "T1021"],
              ["12", "Reverse shell depuis la DMZ", "1000014", "alert", "N", "T1071"],
              ["13", "La base de données initie un flux", "1000015–16", "alert (règle 13)", "N", "T1041"],
-             ["14", "Tunnel WireGuard détourné", "1000017", "alert (règle 9)", "N", "T1133"]],
+             ["14", "Tunnel WireGuard détourné", "1000017", "alert (règle 9)", "N", "T1133"],
+             ["15", "Tunnel DNS depuis les Employés (repris de P4)", "1000018", "alert, 10 requêtes en 60 s",
+              "N", "T1071.004"]],
             [0.8, 5.5, 2.0, 3.9, 1.1, 2.9])
     p("L’action <i>drop</i> est réservée à cinq signatures qui ne correspondent jamais à du trafic légitime "
       "(1000001, 1000004, 1000005, 1000008, 1000009), choix partagé avec P4. Les violations de la matrice "
@@ -454,7 +472,10 @@ def mise_en_oeuvre():
       "fin du fichier et suit sa rotation (nouvel inode ou fichier tronqué) ; "
       "<font face='Mono' size='9'>traiter()</font> applique les filtres ; "
       "<font face='Mono' size='9'>isoler()</font> enchaîne <font face='Mono' size='9'>alias_util/add</font> "
-      "et <font face='Mono' size='9'>kill_states</font> ; <font face='Mono' size='9'>maintenance()</font>, "
+      "et la suppression des états ouverts (<font face='Mono' size='9'>query_states</font> puis "
+      "<font face='Mono' size='9'>del_state</font>, sur correspondance exacte de l’adresse : sur OPNsense "
+      "26.7, le filtre de <font face='Mono' size='9'>kill_states</font> prévu à la conception est nettoyé par "
+      "l’API et devient une recherche de texte) ; <font face='Mono' size='9'>maintenance()</font>, "
       "toutes les 30 s, lève les quarantaines expirées ou demandées par l’admin et écrit un battement de cœur. "
       "Les quarantaines en cours sont enregistrées dans <font face='Mono' size='9'>/var/db/reponse_auto/"
       "quarantaines.json</font> et réappliquées au démarrage, car la table pf de l’alias est vidée au "
@@ -469,7 +490,8 @@ def mise_en_oeuvre():
       "</font>, <font face='Mono' size='9'>t_blocage</font> (réponse de l’API) et "
       "<font face='Mono' size='9'>mttr_ms</font>, ainsi que le <font face='Mono' size='9'>community_id</font> "
       "qui la relie à l’alerte et à la capture. La figure 3 montre la ligne produite par le rejeu de la "
-      "section 5 : les champs qui dépendent du vrai pare-feu y valent <font face='Mono' size='9'>null</font>.")
+      "section 5 : les champs qui dépendent du vrai pare-feu y valent <font face='Mono' size='9'>null</font> ; "
+      "en laboratoire, ils sont renseignés (section 5.5).")
     if QUAR:
         l = dict(QUAR[0])
         l.pop("timestamp", None)
@@ -510,6 +532,9 @@ def mise_en_oeuvre():
              ["SID 1000008", "union…select ou ' or 1=1", "union…select",
               "Aucun ; la variante ' or 1=1 de P4 est à reprendre."]],
             [3.0, 4.5, 4.2, 4.5])
+    p("Ces écarts ont été résolus le 4 décembre 2026 : le fichier de P5 est désormais celui que Suricata "
+      "charge dans le laboratoire, et la règle 1000018 de P4 y a été reprise comme règle de notification "
+      "(18 SID au total).")
 
 
 def resultats():
@@ -523,10 +548,10 @@ def resultats():
         + (f"{fr(ecart)} s après l’injection SQL qui l’aurait isolé. " if ecart else ". ")
         + "Les résultats ci-dessous portent donc sur les <b>décisions</b> du script, à partir des alertes "
         "réelles du laboratoire, et sur ses garde-fous. L’effet réel sur pf, les appels d’API sur OPNsense 26.7 "
-        "et le MTTR restent à mesurer en laboratoire (section 7).")
+        "et le MTTR ont ensuite été mesurés en laboratoire avec la quarantaine active (section 5.5).")
     h2("5.1 Garde-fous et scénarios (tests)")
     tests = [
-        ("test_t1_quarantaine_source_wan", "T1", "Scan SYN : alias_util/add puis kill_states, levée après 30 min"),
+        ("test_t1_quarantaine_source_wan", "T1", "Scan SYN : alias_util/add puis query_states, levée après 30 min"),
         ("test_t9_machine_interne_jamais_liberee_automatiquement", "T9", "PC employé 2 → BD : quarantaine sans TTL"),
         ("test_toutes_les_regles_de_quarantaine", "T1–T10", "Les 10 SID de quarantaine isolent leur source"),
         ("test_t3_t4_inondation_syn_usurpee_notification_seule", "T3, T4",
@@ -534,7 +559,7 @@ def resultats():
         ("test_t11_t12_machines_vitales_notification_seule", "T11–T13", "Serveur web, BD, tunnel : notification"),
         ("test_severite_differente_de_1_notification_seule", "—", "Sévérité ≠ 1 : notification"),
         ("test_liste_blanche", "—", "6 machines vitales sur une règle de quarantaine : aucun appel d’API"),
-        ("test_sid_inconnus_et_autres_evenements_ignores", "—", "ET Open, 1000018, flow, stats : ignorés"),
+        ("test_sid_inconnus_et_autres_evenements_ignores", "—", "ET Open, SID hors listes, flow, stats : ignorés"),
         ("test_idempotence_rafale_meme_ip", "T1", "178 alertes de la même source : 1 seul alias_util/add"),
         ("test_idempotence_prolonge_le_ttl", "—", "Alerte sur une source isolée : TTL prolongé"),
         ("test_t15_disjoncteur", "T15", "6 sources en 1 min : 5 quarantaines puis disjoncteur"),
@@ -606,10 +631,9 @@ def resultats():
         "de données (1000003) ; machine interne, il ne sera libéré qu’après analyse ;"
         if PC2 in T_Q else "le PC employé 2 n’est pas isolé ;",
         f"les {PAR_SID.get(1000016, 0)} alertes de la base de données (1000016, UDP hors NTP) donnent "
-        f"{DEC['notification']} lignes de notification, une par minute : la machine vitale n’est pas isolée et "
+        f"{N_NOTIF_BD} lignes de notification, une par minute : la machine vitale n’est pas isolée et "
         "le journal n’est pas inondé ;",
-        "les alertes ET Open (2049400) et la règle 1000018 de P4 sont ignorées, faute de figurer dans une des "
-        "deux listes ;",
+        "les alertes ET Open (2049400) sont ignorées ; la règle 1000018 (tunnel DNS) donne une notification ;",
         f"aucun événement ignore_liste_blanche, disjoncteur ni echec_api ; {DEC['battement']} battements de "
         f"cœur sont écrits pendant les {DUREE:.0f} s rejouées.",
     ])
@@ -637,9 +661,64 @@ def resultats():
              ["Décision du script", f"&lt; {PERF['p99_us'] / 1000:.2f} ms".replace(".", ","),
               "Mesuré (99<super>e</super> centile, ci-dessus)"],
              ["Appel alias_util/add", "50 à 300 ms", "Table pf mise à jour sans rechargement des règles"],
-             ["Appel kill_states", "50 à 300 ms", "Dépend du nombre d’états ouverts"],
+             ["Suppression des états", "50 à 300 ms", "Dépend du nombre d’états ouverts"],
              ["<b>Total (MTTR)</b>", "<b>&lt; 1 s</b>", "Objectif de la conception : &lt; 5 s"]],
             [6.0, 2.6, 7.6])
+    if LABO:
+        resultats_labo()
+
+
+NOMS = {"a1_scan": "Scan SYN depuis le WAN (T1)", "a6_sqli": "Injection SQL (T7)",
+        "a6_traversee": "Traversée de répertoire (T8)", "a6_login": "Force brute /login, 12 POST (T6)",
+        "a5_ssh": "Tentatives SSH, 8 SYN (T5)", "a4_lateral": "PC employé 2 → BD 3306 (T9)",
+        "liste_blanche": "Client légitime : injection SQL (T13)", "etats": "Connexion ouverte avant l’attaque (T2)",
+        "dns_tunnel": "Tunnel DNS depuis PC employé 2 (T10)", "inondation": "Inondation SYN, source WAN (T3)",
+        "serveur_compromis": "Serveur web / BD qui initient un flux (T11, T12)",
+        "redemarrage": "kill -9 du script, table pf vidée", "rotation": "Rotation d’eve.json",
+        "panne_api": "Interface web (API) arrêtée", "reboot": "Redémarrage complet d’OPNsense"}
+DECISION = {"quarantaine": "quarantaine", "notification": "notification", "ignore_liste_blanche": "liste blanche",
+            "echec_api": "échec API", "demarrage": "redémarrage", "disjoncteur": "disjoncteur"}
+
+
+def resultats_labo():
+    h2("5.5 Mesures en laboratoire")
+    p("La quarantaine a été installée sur le pare-feu du laboratoire (OPNsense 26.7, Suricata 8.0 en IPS netmap, "
+      "état B) par <font face='Mono' size='9'>soar/opnsense/installer_p5.sh</font> : alias externe "
+      "QUARANTAINE, règles flottantes 0a/0b placées avant la matrice des flux (vérifié dans "
+      "<font face='Mono' size='9'>pfctl -sr</font>), utilisateur d’API aux deux privilèges nécessaires, service "
+      "rc avec <font face='Mono' size='9'>daemon -r</font>. La campagne "
+      "<font face='Mono' size='9'>soar/tests/campagne_labo_p5.sh</font> lance chaque attaque depuis les "
+      "machines du labo et conserve le journal du script, les alertes, le contenu de l’alias pendant et après la "
+      "levée, et ce que voit la machine attaquante (accès au site avant et après). Le MTTR est mesuré par le "
+      "script sur une seule horloge, celle d’OPNsense : de l’horodatage de l’alerte écrit par Suricata à la fin "
+      "du blocage (alias mis à jour et états existants supprimés).")
+    lignes = []
+    for l in LABO:
+        dec = ", ".join(DECISION.get(d, d) for d in l["decisions"].split(",") if d)
+        lignes.append([NOMS.get(l["test"], l["test"]), l["sid"].replace(",", ", "),
+                       {"blocked": "drop", "allowed": "alert"}.get(l["action_suricata"], l["action_suricata"]
+                                                                     .replace("blocked", "drop").replace("allowed", "alert")),
+                       dec, l["mttr_ms"].replace(";", " ; ").replace(".", ",") or "—",
+                       l["etats_supprimes"].replace(";", " ; ") or "—"])
+    tableau("Campagne de laboratoire (resultats/etat-B/P5/).",
+            ["Test", "SID", "Suricata", "Décision", "MTTR (ms)", "États coupés"], lignes,
+            [5.6, 1.9, 1.6, 3.4, 2.0, 1.7])
+    st = LABO_STATS
+    p(f"Sur {st['n']} quarantaines, le MTTR a une <b>médiane de {st['med']:.0f} ms</b> (minimum "
+      f"{st['min']:.0f} ms, maximum {st['max']:.0f} ms, moyenne {st['moy']:.0f} ms), loin sous l’objectif de "
+      "5 s de la conception et conforme au budget du tableau précédent. La valeur la plus haute correspond "
+      "au test qui a dû supprimer le plus d’états (un appel d’API par état). Côté attaquant, "
+      "le site répond (HTTP 200) avant chaque attaque et n’est plus joignable juste après ; la connexion HTTP "
+      "ouverte avant l’attaque est coupée en cours d’échange, ce qui confirme l’utilité de la suppression des "
+      "états. Le client légitime, en liste blanche, voit sa requête malveillante supprimée par Suricata mais "
+      "garde l’accès au site. Les quatre derniers tests valident la robustesse : relance par "
+      "<font face='Mono' size='9'>daemon -r</font> et réapplication de la quarantaine en cours, suivi du "
+      "nouveau fichier après rotation, trois essais puis <i>echec_api</i> quand l’API est arrêtée et "
+      "quarantaine normale à l’alerte suivante, et démarrage du service avec réapplication de la quarantaine "
+      "après un redémarrage complet d’OPNsense.")
+    if (FIG / "mttr-labo.png").exists():
+        figure("mttr-labo.png", "MTTR mesuré en laboratoire pour chaque quarantaine (OPNsense 26.7).",
+               largeur=15.0, hauteur_max=7.0)
 
 
 def discussion():
@@ -663,17 +742,17 @@ def discussion():
 def limites():
     h1("7 Limites")
     puces([
-        "La quarantaine n’a jamais été exécutée sur OPNsense : les appels alias_util et kill_states, l’effet des "
-        "règles flottantes et le MTTR ne sont pas mesurés. P4 a relevé trois écarts entre sa conception et "
-        "OPNsense 26.7 ; l’adresse de kill_states, notamment, est à vérifier sur cette version.",
-        "Le rejeu valide des décisions, pas des blocages : l’horloge est simulée, l’API aussi, et la campagne de P4 "
-        "ne comporte qu’un passage par scénario. Les scénarios absents de ses données (force brute web T6, "
-        "inondation T3–T4, usurpation T15, tunnel T13) ne sont couverts que par les tests.",
+        "La campagne de laboratoire ne comporte qu’un passage par scénario, en état B seulement : le MTTR est "
+        "une mesure sur un pare-feu peu chargé, pas une distribution sous charge. L’état A n’a pas été mesuré.",
+        "Les scénarios d’usurpation (T15) et de disjoncteur ne sont couverts que par les tests unitaires"
+        + ("." if any(l["test"] == "inondation" for l in LABO) else
+           " ; l’inondation SYN (T3–T4) aussi, faute d’outil d’inondation sur les machines du labo."),
         "Les règles de balayage (1000001, 1000004, 1000005) et de violation de la matrice sont sans état : leur "
         "source peut être usurpée. Un attaquant peut donc faire isoler jusqu’à cinq adresses du WAN par minute "
         "pendant 30 min (le disjoncteur et la liste blanche limitent l’effet), ou, depuis le segment Employés, "
         "faire isoler un autre poste sans levée automatique.",
-        "Le fichier de règles déployé est encore celui de P4 (section 4.4).",
+        "Le privilège OPNsense qui autorise la suppression d’états (page-diagnostics-showstates) autorise aussi "
+        "leur purge complète : il n’existe pas de privilège plus fin ; la clé ne quitte pas le pare-feu.",
         "HTTPS n’est pas déchiffré : les règles web ne couvrent que HTTP ; wg0 n’était pas configuré, la règle "
         "1000017 n’a pas pu être observée.",
     ])
@@ -685,12 +764,12 @@ def conclusion():
       "une réponse automatique qui isole la source d’une attaque par l’API d’OPNsense sans sortir du pare-feu. "
       "Le script tient en un fichier sans dépendance, ses garde-fous sont couverts par des tests et, sur les "
       "alertes réelles du laboratoire, il prend les décisions attendues : isoler l’attaquant et le poste "
-      "compromis dès leur première alerte grave, épargner les machines vitales et résister aux rafales. Les "
-      "perspectives sont : activer la quarantaine dans le laboratoire (alias, règles flottantes, utilisateur "
-      "d’API, script rc) et exécuter les scénarios T1 à T16 avec P6 pour mesurer le MTTR que P7 attend ; "
-      "vérifier les points d’API sur OPNsense 26.7 ; remplacer le fichier de règles de P4 par celui de P5 en "
-      "y reprenant 1000018 et la variante ' or 1=1 ; et, contre l’usurpation, n’isoler une source du WAN sur "
-      "une règle sans état que si elle a aussi une connexion établie.")
+      "compromis dès leur première alerte grave, épargner les machines vitales et résister aux rafales. Activée "
+      "dans le laboratoire, la quarantaine isole la source en moins d’une seconde"
+      + (f" (MTTR médian {LABO_STATS['med']:.0f} ms)" if LABO_STATS else "") +
+      " et survit aux pannes testées. Les perspectives sont : mesurer l’état A pour la comparaison A/B ; "
+      "reprendre la variante ' or 1=1 de P4 dans la règle 1000008 ; et, contre l’usurpation, n’isoler une "
+      "source du WAN sur une règle sans état que si elle a aussi une connexion établie.")
 
 
 def references():

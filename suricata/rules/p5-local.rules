@@ -17,7 +17,7 @@
 # priority:1 = alerte grave (alert.severity = 1 dans eve.json).
 # La reponse automatique decide par SID (voir reponse_auto.py) :
 #   quarantaine  : 1000001 1000003-1000011
-#   notification : 1000002 1000012-1000017
+#   notification : 1000002 1000012-1000018
 
 # ---------------------------------------------------------------- 1. Reconnaissance depuis le WAN
 drop tcp $EXTERNAL_NET any -> $HOME_NET ![80,443] (msg:"ZT scan SYN depuis le WAN"; flow:stateless; flags:S,12; detection_filter:track by_src, count 20, seconds 5; priority:1; classtype:attempted-recon; sid:1000001; rev:2;)
@@ -34,6 +34,9 @@ alert http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:"ZT force brute sur le fo
 # ---------------------------------------------------------------- 4. Exploitation du serveur web (HTTP 80)
 drop http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:"ZT injection SQL UNION SELECT vers le serveur web"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; priority:1; classtype:web-application-attack; sid:1000008; rev:1;)
 drop http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:"ZT traversee de repertoire vers le serveur web"; flow:established,to_server; http.uri.raw; pcre:"/(?:\.\.|%2e%2e)(?:\/|%2f|\\)/i"; priority:1; classtype:web-application-attack; sid:1000009; rev:1;)
+
+# ---------------------------------------------------------------- 4b. Exfiltration par tunnel DNS (proposition P4, scenario A3)
+alert dns $EMP_NET any -> any any (msg:"ZT requetes DNS a etiquette longue depuis Employes (tunnel DNS ?)"; flow:to_server; dns.query; pcre:"/^[A-Za-z0-9_-]{30,}\./"; threshold:type both, track by_src, count 10, seconds 60; priority:2; classtype:policy-violation; sid:1000018; rev:1;)
 
 # ---------------------------------------------------------------- 5. Mouvement lateral depuis le segment Employes
 alert tcp $EMP_NET any -> $SRV_NET any (msg:"ZT violation matrice regle 10 : Employes vers Serveurs"; flow:stateless; flags:S,12; priority:1; classtype:policy-violation; sid:1000003; rev:2;)
