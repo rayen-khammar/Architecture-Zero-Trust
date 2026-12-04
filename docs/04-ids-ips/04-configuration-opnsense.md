@@ -8,6 +8,12 @@
 
 Chaque étape se termine par une **preuve** à conserver (capture d'écran ou sortie de commande) dans `resultats/` ou en annexe du rapport.
 
+> **OPNsense 26.7 / Suricata 8 (labo du 2026-12-03)** : toute cette procédure est automatisée par
+> `sh installer_p4.sh tout B ips` (réglages via le modèle MVC, règles ET Open en miroir local, `conf.d/projet6.yaml`, contrôle).
+> Sur cette version, `custom.yaml` n'est plus inclus : la config du projet va dans `/usr/local/etc/suricata/conf.d/projet6.yaml`
+> (inclus automatiquement, survit aux *Apply*), et la liste `outputs` est **complétée** à partir de celle d'OPNsense
+> (Suricata remplace la liste entière lors d'un `include`). Les étapes manuelles ci-dessous restent valables pour les versions plus anciennes.
+
 ## Étape 0 – Noter les versions
 
 ```sh

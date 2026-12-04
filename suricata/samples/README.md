@@ -1,11 +1,12 @@
 # `suricata/samples/` – échantillons eve.json (P4)
 
-> ⚠ **Échantillons SYNTHÉTIQUES** : ils ont été générés par `suricata/tools/generer_echantillons.py` avant que le labo existe. Ils suivent le format eve.json de Suricata 7 et utilisent les adresses, SID et scénarios du projet. **Aucun résultat du rapport ne doit en provenir.**
+> ⚠ **Échantillons synthétiques + extrait réel** : les deux fichiers `.sample.json` ont été générés par `suricata/tools/generer_echantillons.py` avant que le labo existe (format Suricata 7, testés par `test_outils_p4.py`). **`eve-etat-B-reel.json`** est l'extrait réel capturé en laboratoire (OPNsense 26.7 / Suricata 8.0.6, 2026-12-03) et validé par `valider_eve.py` ; tous les résultats du rapport proviennent des journaux réels du labo (`resultats/etat-B/`).
 
 | Fichier | Contenu |
 |---|---|
-| `eve-etat-B-campagne.sample.json` | une alerte par scénario principal (A1 SYN et NULL `blocked`, A2 `allowed` source usurpée, A3, A4, A5, A6 SQLi `blocked`, N6), flux, TLS (N1), `stats` toutes les 8 s |
-| `eve-F1-panne-suricata.sample.json` | F1 : `stats` réguliers, arrêt de Suricata (trou de 72 s), redémarrage (`uptime` repart de 0) |
+| `eve-etat-B-reel.json` | **extrait réel du labo (Suricata 8.0.6)** : 249 événements (trafic légitime N1, attaques WAN A1/A6, flux, DNS, `stats`, `drop`, `community_id`, `CONFORME`) |
+| `eve-etat-B-campagne.sample.json` | synthétique (Suricata 7, conservé pour les tests unitaires) : une alerte par scénario principal, flux, TLS, `stats` |
+| `eve-F1-panne-suricata.sample.json` | synthétique (Suricata 7, conservé pour les tests unitaires) : F1 (`stats` réguliers, trou de 72 s, redémarrage) |
 
 ## À quoi ils servent
 

@@ -18,6 +18,10 @@ LOGDIR=/var/log/suricata
 EVE="$LOGDIR/eve.json"
 OUTILS="$(dirname "$0")"
 ECHECS=0
+# config effective (suricata.yaml + include conf.d/*.yaml) aplatie en « cle = valeur »
+DUMP=$(mktemp)
+suricata --dump-config -c "$YAML" >"$DUMP" 2>/dev/null || cp "$YAML" "$DUMP"
+trap 'rm -f "$DUMP"' EXIT
 
 ok()     { echo "OK     $*"; }
 echec()  { echo "ECHEC  $*"; ECHECS=$((ECHECS + 1)); }
@@ -40,7 +44,7 @@ else
 fi
 
 # 2. Déchargement matériel désactivé sur les interfaces inspectées
-IFACES=$(awk '/^ *- interface:/{print $3}' "$YAML" 2>/dev/null | sed 's/\^$//' | sort -u)
+IFACES=$(awk '/^ *- interface:/{print $3}' "$YAML" 2>/dev/null | sed 's/\^$//' | grep -vx default | sort -u)
 [ -z "$IFACES" ] && avert "aucune interface lue dans $YAML (format inattendu)"
 for IF in $IFACES; do
     OPTS=$(ifconfig "$IF" 2>/dev/null | sed -n 's/.*options=[0-9a-f]*<\(.*\)>.*/\1/p' | head -1)
@@ -55,29 +59,44 @@ done
 # 3. Nombre d'interfaces inspectées
 NB=$(echo "$IFACES" | grep -c .)
 if [ "$ETAT" = "B" ]; then ATTENDU=6; else ATTENDU=3; fi
+# wg0 n'existe que si le tunnel WireGuard de P3 est configuré
+if [ "$ETAT" = "B" ] && ! ifconfig wg0 >/dev/null 2>&1; then
+    ATTENDU=5; avert "wg0 absent (WireGuard non configuré) : 5 interfaces attendues au lieu de 6"
+fi
 if [ "$NB" -ge "$ATTENDU" ]; then
-    ok "$NB interface(s) inspectée(s) (attendu $ATTENDU en état $ETAT)"
+    ok "$NB interface(s) inspectée(s) (attendu $ATTENDU en état $ETAT) : $(echo $IFACES)"
 else
     echec "$NB interface(s) inspectée(s), attendu $ATTENDU : $(echo $IFACES)"
 fi
 
 # 4. Sortie eve.json conforme au contrat
-grep -Eq 'community-id: *(true|yes)' "$YAML" && ok "community-id activé" \
-    || echec "community-id absent de $YAML (demande P8) -> custom.yaml"
-for T in alert flow tls stats; do
-    grep -Eq "^ *- *$T(:|\$)" "$YAML" && ok "eve type $T" || echec "eve type $T absent"
-done
-grep -Eq 'ja3-fingerprints: *(yes|true)' "$YAML" && ok "JA3 activé" || avert "JA3 non activé explicitement"
+if grep -q '^outputs\.0\.eve-log' "$DUMP"; then
+    # format --dump-config : outputs.0.eve-log.types.N = flow
+    grep -Eq '^outputs\.0\.eve-log\.community-id = (true|yes)' "$DUMP" && ok "community-id activé" \
+        || echec "community-id absent (demande P8) -> installer_p4.sh config $ETAT --eve"
+    for T in alert flow tls stats; do
+        grep -Eq "^outputs\.0\.eve-log\.types\.[0-9]+ = $T\$" "$DUMP" && ok "eve type $T" || echec "eve type $T absent"
+    done
+    grep -Eq 'ja3-fingerprints = (yes|true)' "$DUMP" && ok "JA3 activé" || avert "JA3 non activé explicitement"
+else
+    grep -Eq 'community-id: *(true|yes)' "$YAML" && ok "community-id activé" \
+        || echec "community-id absent de $YAML (demande P8) -> installer_p4.sh config $ETAT --eve"
+    for T in alert flow tls stats; do
+        grep -Eq "^ *- *$T(:|\$)" "$YAML" && ok "eve type $T" || echec "eve type $T absent"
+    done
+    grep -Eq 'ja3-fingerprints: *(yes|true)' "$YAML" && ok "JA3 activé" || avert "JA3 non activé explicitement"
+fi
 
 # 5. Variables d'adresses de l'état
 case "$ETAT" in
-    B) for V in 'EMP_NET: *"10.0.21.0/24"' 'SRV_NET: *"10.0.22.0/24"' 'SQL_SERVERS: *"10.0.22.50"'; do
-           grep -Eq "$V" "$YAML" && ok "variable $V" || echec "variable $V absente (vars-etat-B.yaml chargé ?)"
-       done ;;
-    A) for V in 'SQL_SERVERS: *"10.0.20.50"' 'LAN_NET: *"10.0.20.0/24"'; do
-           grep -Eq "$V" "$YAML" && ok "variable $V" || echec "variable $V absente (vars-etat-A.yaml chargé ?)"
-       done ;;
+    B) VARS="EMP_NET=10.0.21.0/24 SRV_NET=10.0.22.0/24 SQL_SERVERS=10.0.22.50" ;;
+    A) VARS="SQL_SERVERS=10.0.20.50 LAN_NET=10.0.20.0/24" ;;
 esac
+for V in $VARS; do
+    N=${V%%=*}; VAL=${V#*=}
+    grep -Eq "(^vars\.address-groups\.$N = $VAL\$|$N: *\"$VAL\")" "$DUMP" \
+        && ok "variable $N = $VAL" || echec "variable $N absente (vars-etat-$ETAT.yaml chargé ?)"
+done
 
 # 6. Règles chargées
 if [ -f "$LOGDIR/suricata.log" ]; then

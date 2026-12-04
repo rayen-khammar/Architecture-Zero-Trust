@@ -1,0 +1,11 @@
+nohup: ignoring input
+22:39:14
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-03 17:39 EST
+Nmap scan report for 10.0.10.10
+Host is up (0.0043s latency).
+Not shown: 999 filtered tcp ports (no-response)
+PORT   STATE SERVICE
+80/tcp open  http
+
+Nmap done: 1 IP address (1 host up) scanned in 700.47 seconds
+22:50:54

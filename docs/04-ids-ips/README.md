@@ -48,13 +48,14 @@ Texte des sections du rapport : [`rapport/sections/2.3-ids-ips.md`](../../rappor
 | Tâche | Statut | Reste à faire en labo |
 |---|---|---|
 | Conception : placement, mode IPS, algorithme, contrat eve.json | ✔ | — |
-| Configuration Suricata : catégories ET Open, variables A/B, offloading | ✔ fichiers + procédure | appliquer sur OPNsense (`04-configuration-opnsense.md`) et joindre les preuves |
-| eve.json : alert/flow/tls/stats, Community ID, JA3 | ✔ référence + validateur | contrôler la config effective (`verifier_config_opnsense.sh`) |
+| Configuration Suricata : catégories ET Open, variables A/B, offloading | ✔ **appliquée en labo** (OPNsense 26.7, Suricata 8.0.6, IPS netmap, 2026-12-03) | wg0 à inspecter quand P3 l'aura créé |
+| eve.json : alert/flow/tls/stats, Community ID, JA3 | ✔ contrôlé en labo (`installer_p4.sh etat` : 0 échec) | — |
 | Repli IDS documenté | ✔ | — |
-| `suricata/samples/` | ✔ **synthétiques** (format Suricata 7) | remplacer par des extraits réels après la campagne |
-| Mode IDS/IPS par règle avec P5 (point 7) | ✔ proposé | validation par P5 |
-| Panne F1 avec P6 | ✔ protocole + outils | exécuter F1 (arrêt propre **et** blocage) |
-| Mesures avec P7 | ✔ protocole + scripts | exécuter les séries ips-off / ips-on / attaque |
+| `suricata/samples/` | ✔ synthétiques **+ extrait réel** `eve-etat-B-reel.json` | — |
+| Mode IDS/IPS par règle avec P5 (point 7) | ✔ proposé, 5 `drop` vérifiés `blocked` en labo | validation par P5 |
+| Panne F1 avec P6 | ✔ **exécutée** (arrêt propre + `kill -STOP`) : `resultats/etat-B/F1*` | — |
+| Mesures avec P7 | ✔ **exécutées** (ips-off / ips-on / ips-on + scan) : `resultats/performance/` | calcul officiel par P7 |
+| Rapport P4 | ✔ [`rapport/P4/Rapport_P4_IDS-IPS_Suricata.pdf`](../../rapport/P4/Rapport_P4_IDS-IPS_Suricata.pdf) | — |
 
 ## Outils (`suricata/tools/`, bibliothèque standard Python, exécutables sur OPNsense)
 

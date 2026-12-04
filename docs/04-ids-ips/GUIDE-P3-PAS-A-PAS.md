@@ -7,6 +7,10 @@
 
 Coche au fur et à mesure : `[ ]` → `[x]`.
 
+> ⚡ **Raccourci (OPNsense ≥ 26.7, testé le 2026-12-03)** : les étapes 5 à 10 et 14 se font sans l'interface web :
+> `cd /root/p4 && sh installer_p4.sh tout B ips && php configurer_monit.php /root/p4/sante_monit.sh && configctl template reload OPNsense/Monit && configctl monit restart`.
+> Sans Internet, copier aussi `etopen-emerging.rules.tar.gz` (5 catégories ET Open) dans `/root/p4/`. Sur 26.7, l'étape 7 écrit `conf.d/projet6.yaml` (et non `custom.yaml`), et `emerging-policy` est remplacée par `emerging-info`.
+
 ---
 
 ## Avant de commencer – ce qu'il te faut
