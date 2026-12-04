@@ -21,6 +21,13 @@ Evolution of a network defence from a classic perimeter model (**état A**: WAN 
 | Poste admin | 10.0.20.100 (LAN) | 10.0.23.100 (Admin, VLAN 23) |
 
 Full conventions: [`CONVENTIONS.md`](CONVENTIONS.md).
+## How to set up the Zero Trust architecture?
+
+The step-by-step guide to deploying **état B** (VLAN micro-segmentation, least-privilege rules, Suricata in IPS mode, WireGuard admin access) is in:
+
+➡️ **[lab/README STATE B.md](lab/README%20STATE%20B.md)**
+
+Start from a working **état A** (perimeter WAN / DMZ / LAN), then follow the guide to migrate to état B. The addressing plan is in the [Topology](#topology) table above and in [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ## Repository layout
 
