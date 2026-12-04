@@ -87,13 +87,20 @@ def contexte_tls():
     return ctx
 
 
-with open(CLE_API, encoding="utf-8") as _f:
-    _cle, _secret = (_f.readline().strip(), _f.readline().strip())
-AUTH = "Basic " + base64.b64encode(f"{_cle}:{_secret}".encode()).decode()
-TLS = contexte_tls()
+AUTH = TLS = None   # charges au premier appel d'API (--liberer et les tests n'en ont pas besoin)
+
+
+def initialiser_api():
+    global AUTH, TLS
+    with open(CLE_API, encoding="utf-8") as f:
+        cle, secret = (f.readline().strip(), f.readline().strip())
+    AUTH = "Basic " + base64.b64encode(f"{cle}:{secret}".encode()).decode()
+    TLS = contexte_tls()
 
 
 def api(chemin, donnees):
+    if AUTH is None:
+        initialiser_api()
     req = urllib.request.Request(API + chemin, data=json.dumps(donnees).encode(), method="POST",
                                  headers={"Authorization": AUTH, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, context=TLS, timeout=3) as r:
@@ -149,35 +156,39 @@ def suivre(chemin):
     """Generateur : renvoie chaque ligne complete, ou None quand il n'y a rien de neuf.
     Suit la rotation du fichier (nouvel inode ou fichier tronque)."""
     f, inode, tampon, premier = None, None, "", True
-    while True:
-        if f is None:
+    try:
+        while True:
+            if f is None:
+                try:
+                    f = open(chemin, "r", encoding="utf-8", errors="replace")
+                    inode = os.fstat(f.fileno()).st_ino
+                    if premier:
+                        f.seek(0, os.SEEK_END)   # ne pas rejouer les anciennes alertes
+                    premier, tampon = False, ""
+                except FileNotFoundError:
+                    yield None
+                    time.sleep(1)
+                    continue
+            morceau = f.readline()
+            if morceau:
+                tampon += morceau
+                if tampon.endswith("\n"):
+                    ligne, tampon = tampon, ""
+                    yield ligne
+                continue
             try:
-                f = open(chemin, "r", encoding="utf-8", errors="replace")
-                inode = os.fstat(f.fileno()).st_ino
-                if premier:
-                    f.seek(0, os.SEEK_END)   # ne pas rejouer les anciennes alertes
-                premier, tampon = False, ""
+                st = os.stat(chemin)
+                if st.st_ino != inode or st.st_size < f.tell():
+                    f.close()
+                    f = None
+                    continue
             except FileNotFoundError:
-                yield None
-                time.sleep(1)
-                continue
-        morceau = f.readline()
-        if morceau:
-            tampon += morceau
-            if tampon.endswith("\n"):
-                ligne, tampon = tampon, ""
-                yield ligne
-            continue
-        try:
-            st = os.stat(chemin)
-            if st.st_ino != inode or st.st_size < f.tell():
-                f.close()
-                f = None
-                continue
-        except FileNotFoundError:
-            pass
-        yield None
-        time.sleep(0.05)
+                pass
+            yield None
+            time.sleep(0.05)
+    finally:
+        if f is not None:
+            f.close()
 
 
 # ------------------------------------------------------------------ decision
@@ -259,6 +270,7 @@ def main():
     os.makedirs(os.path.dirname(JOURNAL), exist_ok=True)
     os.makedirs(os.path.dirname(ETAT), exist_ok=True)
     syslog.openlog("reponse_auto", 0, syslog.LOG_LOCAL5)
+    initialiser_api()                     # cle ou CA absente : arret immediat, visible par daemon
     etat, recents = charger_etat(), []
     for ip in etat:                       # la table pf est videe au redemarrage : on reapplique
         try:
