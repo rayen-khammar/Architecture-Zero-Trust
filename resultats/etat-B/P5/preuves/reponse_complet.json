@@ -1,0 +1,236 @@
+{"timestamp": "2026-12-04T16:18:58.579877+00:00", "source": "reponse_auto", "evenement": "demarrage", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:19:28.638428+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:19:58.654338+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:20:28.658362+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:20:58.660943+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:21:28.702842+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:21:58.728217+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:22:28.769510+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:22:58.802637+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:23:28.846132+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:23:58.887097+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:24:28.928479+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:24:58.978154+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:25:29.057904+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:25:59.098909+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:26:29.115473+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:26:59.150083+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:27:29.160609+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:27:59.194964+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:28:29.215739+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:28:59.246906+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:29:29.284413+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:29:59.422368+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:29:59.422605+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:30:29.450495+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:30:40.861477+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:30:40.858377+00:00", "mttr_ms": 407.3, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000001, "signature": "ZT scan SYN depuis le WAN", "severite": 1, "action_suricata": "blocked", "community_id": "1:uJfCT20TLZTmsCkd5oIrrX1l2Zk=", "flow_id": 248334372636685, "t_alerte": "2026-12-04T16:30:40.451035+0000", "t_lue": "2026-12-04T16:30:40.479756+00:00"}
+{"timestamp": "2026-12-04T16:30:59.470381+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:31:29.599170+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:31:29.599544+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:31:40.633006+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:31:40.632739+00:00", "mttr_ms": 392.0, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:MxOfoR7ZDwuvZxQ2azEJ4oSFVIw=", "flow_id": 1311121217754410, "t_alerte": "2026-12-04T16:31:40.240707+0000", "t_lue": "2026-12-04T16:31:40.263912+00:00"}
+{"timestamp": "2026-12-04T16:31:59.634230+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:32:29.713427+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:32:29.713749+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:32:41.521780+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:32:41.521509+00:00", "mttr_ms": 446.6, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000009, "signature": "ZT traversee de repertoire vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:xKO/dfqGYI22GipUxVfLGSP8gKA=", "flow_id": 316639911316062, "t_alerte": "2026-12-04T16:32:41.074927+0000", "t_lue": "2026-12-04T16:32:41.100395+00:00"}
+{"timestamp": "2026-12-04T16:32:59.754595+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:33:29.859574+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:33:29.859892+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:33:42.519419+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:33:42.518297+00:00", "mttr_ms": 442.3, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000007, "signature": "ZT force brute sur le formulaire de connexion", "severite": 1, "action_suricata": "allowed", "community_id": "1:6wlw352cMiIw2OdHr9U4X2Vgt2Q=", "flow_id": 1725329216130852, "t_alerte": "2026-12-04T16:33:42.076041+0000", "t_lue": "2026-12-04T16:33:42.100014+00:00"}
+{"timestamp": "2026-12-04T16:33:59.904625+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:34:29.960391+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:34:29.960610+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:34:48.187404+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:34:48.187142+00:00", "mttr_ms": 450.3, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000006, "signature": "ZT tentatives SSH depuis le WAN", "severite": 1, "action_suricata": "allowed", "community_id": "1:Q0OKJ+uOn46/weFqezvhPBOXKBE=", "flow_id": 2038917233617671, "t_alerte": "2026-12-04T16:34:47.736866+0000", "t_lue": "2026-12-04T16:34:47.785301+00:00"}
+{"timestamp": "2026-12-04T16:35:00.007876+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:35:30.104415+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:35:30.104651+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:35:44.133324+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:35:44.133074+00:00", "mttr_ms": 384.3, "etats_supprimes": 0, "levee_auto": false, "ttl_s": null, "ip": "10.0.21.11", "sid": 1000003, "signature": "ZT violation matrice regle 10 : Employes vers Serveurs", "severite": 1, "action_suricata": "allowed", "community_id": "1:lFeSqGlLiDYUu1wisy1vMbSMYZ8=", "flow_id": 2089915900110931, "t_alerte": "2026-12-04T16:35:43.748740+0000", "t_lue": "2026-12-04T16:35:43.771262+00:00"}
+{"timestamp": "2026-12-04T16:36:00.106294+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:36:30.194280+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "10.0.21.11", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:36:30.194736+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:36:45.061791+00:00", "source": "reponse_auto", "evenement": "ignore_liste_blanche", "ip": "192.168.100.20", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:SJlEazOqtwFOjBtW+pfGLCwwy28=", "flow_id": 1487136669097897, "t_alerte": "2026-12-04T16:36:45.020509+0000", "t_lue": "2026-12-04T16:36:45.061718+00:00"}
+{"timestamp": "2026-12-04T16:37:00.237016+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:37:12.517835+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:37:12.517554+00:00", "mttr_ms": 436.9, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000001, "signature": "ZT scan SYN depuis le WAN", "severite": 1, "action_suricata": "blocked", "community_id": "1:DJNqZ344iWJHn4HpbxZjxcaXn5I=", "flow_id": 64745001160648, "t_alerte": "2026-12-04T16:37:12.080610+0000", "t_lue": "2026-12-04T16:37:12.124692+00:00"}
+{"timestamp": "2026-12-04T16:37:30.240628+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:37:36.559716+00:00", "source": "reponse_auto", "evenement": "demarrage", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:38:06.568307+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:38:36.630620+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:38:36.630853+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:38:49.156352+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:38:49.153174+00:00", "mttr_ms": 442.5, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:calfT0hjnPwnf5evwQis9NjXsVQ=", "flow_id": 232878264638787, "t_alerte": "2026-12-04T16:38:48.710630+0000", "t_lue": "2026-12-04T16:38:48.755126+00:00"}
+{"timestamp": "2026-12-04T16:39:06.647346+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:39:36.737262+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:39:36.737519+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:39:52.913033+00:00", "source": "reponse_auto", "evenement": "echec_api", "erreur": "<urlopen error [Errno 61] Connection refused>", "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:KNpcY98yTjKzVJydU76Ict84UTs=", "flow_id": 1559899585021497, "t_alerte": "2026-12-04T16:39:49.364764+0000", "t_lue": "2026-12-04T16:39:49.396727+00:00"}
+{"timestamp": "2026-12-04T16:40:06.780893+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:40:22.566604+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:40:22.566320+00:00", "mttr_ms": 422.1, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:KA1QLHWYvU3cO3H56okBWo0VEOA=", "flow_id": 1733290639795960, "t_alerte": "2026-12-04T16:40:22.144264+0000", "t_lue": "2026-12-04T16:40:22.158164+00:00"}
+{"timestamp": "2026-12-04T16:40:36.917143+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:40:36.917410+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:41:06.932070+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:41:36.943503+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:42:06.964223+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:42:36.997496+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:43:05.536078+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:43:05.535824+00:00", "mttr_ms": 423.8, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:Crd+bdrS6SOpn1TUW1P5k/M7Y4Y=", "flow_id": 474854639040695, "t_alerte": "2026-12-04T16:43:05.112047+0000", "t_lue": "2026-12-04T16:43:05.149449+00:00"}
+{"timestamp": "2026-12-04T16:43:07.020620+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:43:37.081071+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:43:37.081301+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:44:07.102526+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:44:34.088261+00:00", "source": "reponse_auto", "evenement": "echec_api", "erreur": "<urlopen error [Errno 61] Connection refused>", "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:chMGWxbAsFjSPMdk0FmDjPhw5J0=", "flow_id": 1899203241903868, "t_alerte": "2026-12-04T16:44:30.509065+0000", "t_lue": "2026-12-04T16:44:30.566155+00:00"}
+{"timestamp": "2026-12-04T16:44:37.117888+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:45:03.788488+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:45:03.788241+00:00", "mttr_ms": 497.9, "etats_supprimes": 0, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:y2HenvwNMpNwjsXM0EMbrzpCjSI=", "flow_id": 2084491605962679, "t_alerte": "2026-12-04T16:45:03.290324+0000", "t_lue": "2026-12-04T16:45:03.323773+00:00"}
+{"timestamp": "2026-12-04T16:45:07.124013+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:45:37.273853+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:45:37.274092+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:46:07.303422+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:46:37.313949+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:47:07.314817+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:47:37.343381+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:48:07.394244+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:48:22.807352+00:00", "source": "reponse_auto", "evenement": "demarrage", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:48:30.899138+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:48:30.896171+00:00", "mttr_ms": 747.9, "etats_supprimes": 22, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:SxdQwUnbchEP01fJRE+FKqtHCjE=", "flow_id": 1751612310423388, "t_alerte": "2026-12-04T16:48:30.148277+0000", "t_lue": "2026-12-04T16:48:30.189766+00:00"}
+{"timestamp": "2026-12-04T16:48:52.816214+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:49:22.900858+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:49:22.901099+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:49:39.125033+00:00", "source": "reponse_auto", "evenement": "notification", "ip": "10.0.21.11", "sid": 1000018, "signature": "ZT requetes DNS a etiquette longue depuis Employes (tunnel DNS ?)", "severite": 2, "action_suricata": "allowed", "community_id": "1:t7D9Rv6daswzelDtM/KVTSPCBGc=", "flow_id": 586218959202648, "t_alerte": "2026-12-04T16:49:39.083980+0000", "t_lue": "2026-12-04T16:49:39.124965+00:00"}
+{"timestamp": "2026-12-04T16:49:52.948350+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:50:22.958750+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:50:25.610288+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:50:25.610032+00:00", "mttr_ms": 457.0, "etats_supprimes": 4, "levee_auto": false, "ttl_s": null, "ip": "10.0.21.11", "sid": 1000003, "signature": "ZT violation matrice regle 10 : Employes vers Serveurs", "severite": 1, "action_suricata": "allowed", "community_id": "1:f5eZgleF5j2e13uVQwa//lVzBTU=", "flow_id": 375800742573433, "t_alerte": "2026-12-04T16:50:25.153033+0000", "t_lue": "2026-12-04T16:50:25.173476+00:00"}
+{"timestamp": "2026-12-04T16:50:53.003208+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:52:05.087505+00:00", "source": "reponse_auto", "evenement": "demarrage", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:52:35.127246+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:53:05.177901+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:53:35.190936+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:54:05.250343+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:54:35.275737+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:55:05.311383+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:55:35.422465+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "10.0.21.11", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:55:35.422679+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:56:01.025141+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:56:01.022717+00:00", "mttr_ms": 454.4, "etats_supprimes": 3, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000001, "signature": "ZT scan SYN depuis le WAN", "severite": 1, "action_suricata": "blocked", "community_id": "1:UQXsdXOR9Jf206VbC1vYf4JQXP0=", "flow_id": 189262085439435, "t_alerte": "2026-12-04T16:56:00.568354+0000", "t_lue": "2026-12-04T16:56:00.593638+00:00"}
+{"timestamp": "2026-12-04T16:56:05.439949+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:56:35.526230+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:56:35.526466+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:57:00.669619+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:57:00.669367+00:00", "mttr_ms": 654.0, "etats_supprimes": 6, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:IpSnrCc8RlTq1fhzvirnGlLpsyY=", "flow_id": 1187311946813744, "t_alerte": "2026-12-04T16:57:00.015404+0000", "t_lue": "2026-12-04T16:57:00.050159+00:00"}
+{"timestamp": "2026-12-04T16:57:05.580386+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:57:35.647263+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:57:35.647499+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:58:01.074879+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:58:01.074644+00:00", "mttr_ms": 481.2, "etats_supprimes": 4, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000009, "signature": "ZT traversee de repertoire vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:1dwgNFl7F8smNvTWrLaWRpPK6lQ=", "flow_id": 4864563886130, "t_alerte": "2026-12-04T16:58:00.593415+0000", "t_lue": "2026-12-04T16:58:00.622704+00:00"}
+{"timestamp": "2026-12-04T16:58:05.691124+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:58:35.785686+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:58:35.785904+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T16:59:01.953185+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T16:59:01.952893+00:00", "mttr_ms": 772.0, "etats_supprimes": 26, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000007, "signature": "ZT force brute sur le formulaire de connexion", "severite": 1, "action_suricata": "allowed", "community_id": "1:1NOovo1k1EGcdkkNH8gMj69rdb8=", "flow_id": 1618312047683497, "t_alerte": "2026-12-04T16:59:01.180928+0000", "t_lue": "2026-12-04T16:59:01.188036+00:00"}
+{"timestamp": "2026-12-04T16:59:05.821831+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T16:59:35.883803+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T16:59:35.884020+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:00:05.942142+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T17:00:05.941927+00:00", "mttr_ms": 420.1, "etats_supprimes": 2, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000006, "signature": "ZT tentatives SSH depuis le WAN", "severite": 1, "action_suricata": "allowed", "community_id": "1:XJruZ/SisjG38FGxkMXUqon65qc=", "flow_id": 1678126458429251, "t_alerte": "2026-12-04T17:00:05.521791+0000", "t_lue": "2026-12-04T17:00:05.540096+00:00"}
+{"timestamp": "2026-12-04T17:00:05.942320+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:00:36.012366+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T17:00:36.012585+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:01:02.639665+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T17:01:02.639437+00:00", "mttr_ms": 388.9, "etats_supprimes": 1, "levee_auto": false, "ttl_s": null, "ip": "10.0.21.11", "sid": 1000003, "signature": "ZT violation matrice regle 10 : Employes vers Serveurs", "severite": 1, "action_suricata": "allowed", "community_id": "1:PONEMoIEmUygbNUvKeoAe+yzWiY=", "flow_id": 1920535344810502, "t_alerte": "2026-12-04T17:01:02.250551+0000", "t_lue": "2026-12-04T17:01:02.251392+00:00"}
+{"timestamp": "2026-12-04T17:01:06.035922+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:01:36.109214+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "10.0.21.11", "raison": "manuelle"}
+{"timestamp": "2026-12-04T17:01:36.109735+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:02:03.313993+00:00", "source": "reponse_auto", "evenement": "ignore_liste_blanche", "ip": "192.168.100.20", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:9CwqeR06EASJJ/ysbrQsFew1nM0=", "flow_id": 851725892279664, "t_alerte": "2026-12-04T17:02:03.265942+0000", "t_lue": "2026-12-04T17:02:03.313898+00:00"}
+{"timestamp": "2026-12-04T17:02:06.142324+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:02:33.595131+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T17:02:33.594893+00:00", "mttr_ms": 571.8, "etats_supprimes": 7, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:3M3NREHjPeD1eamQTVQ2wwDNjD4=", "flow_id": 372986235533443, "t_alerte": "2026-12-04T17:02:33.023061+0000", "t_lue": "2026-12-04T17:02:33.047895+00:00"}
+{"timestamp": "2026-12-04T17:02:36.151231+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:03:06.241390+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T17:03:06.241592+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:03:36.250458+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:03:41.909161+00:00", "source": "reponse_auto", "evenement": "notification", "ip": "10.0.21.11", "sid": 1000018, "signature": "ZT requetes DNS a etiquette longue depuis Employes (tunnel DNS ?)", "severite": 2, "action_suricata": "allowed", "community_id": "1:3kr17oC2mpgoLbzpVoHYBe6SyU8=", "flow_id": 1263301287394882, "t_alerte": "2026-12-04T17:03:41.896625+0000", "t_lue": "2026-12-04T17:03:41.909048+00:00"}
+{"timestamp": "2026-12-04T17:04:00.127790+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T17:04:00.127561+00:00", "mttr_ms": 535.9, "etats_supprimes": 2, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000001, "signature": "ZT scan SYN depuis le WAN", "severite": 1, "action_suricata": "blocked", "community_id": "1:ds6sxgLZgfbH6oh5hHVupv7bhVs=", "flow_id": 1978122657502361, "t_alerte": "2026-12-04T17:03:59.591639+0000", "t_lue": "2026-12-04T17:03:59.617090+00:00"}
+{"timestamp": "2026-12-04T17:04:06.278368+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:04:23.990449+00:00", "source": "reponse_auto", "evenement": "demarrage", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:04:53.991836+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:05:24.093862+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T17:05:24.094106+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:05:36.453337+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T17:05:36.447895+00:00", "mttr_ms": 524.6, "etats_supprimes": 3, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:WBJIAeeuxciqbhq8E7jRpd0jlYI=", "flow_id": 1989292385815584, "t_alerte": "2026-12-04T17:05:35.923321+0000", "t_lue": "2026-12-04T17:05:35.967225+00:00"}
+{"timestamp": "2026-12-04T17:05:54.139927+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 1}
+{"timestamp": "2026-12-04T17:06:24.242759+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T17:06:24.242990+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:06:39.760020+00:00", "source": "reponse_auto", "evenement": "echec_api", "erreur": "<urlopen error [Errno 61] Connection refused>", "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:Vokr3Gym2mHrXMlb2H7uBn4Dr9Q=", "flow_id": 1333090626776909, "t_alerte": "2026-12-04T17:06:36.246395+0000", "t_lue": "2026-12-04T17:06:36.253791+00:00"}
+{"timestamp": "2026-12-04T17:06:54.246946+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:07:09.496189+00:00", "source": "reponse_auto", "evenement": "quarantaine", "t_blocage": "2026-12-04T17:07:09.495953+00:00", "mttr_ms": 468.4, "etats_supprimes": 5, "levee_auto": true, "ttl_s": 1800, "ip": "192.168.100.10", "sid": 1000008, "signature": "ZT injection SQL UNION SELECT vers le serveur web", "severite": 1, "action_suricata": "blocked", "community_id": "1:i9ZTelpHvK83X3M70LevcRWpc8A=", "flow_id": 1514276194563483, "t_alerte": "2026-12-04T17:07:09.027554+0000", "t_lue": "2026-12-04T17:07:09.037867+00:00"}
+{"timestamp": "2026-12-04T17:07:24.338545+00:00", "source": "reponse_auto", "evenement": "levee", "ip": "192.168.100.10", "raison": "manuelle"}
+{"timestamp": "2026-12-04T17:07:24.338774+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:07:54.387265+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:08:24.428231+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:08:54.452730+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:09:24.504084+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:09:54.520946+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:10:24.563560+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:10:54.565221+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:11:24.606453+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:11:54.638093+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:12:24.689921+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:12:54.696813+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:13:24.729190+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:13:54.778888+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:14:24.782547+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:14:54.791348+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:15:24.792856+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:15:54.831472+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:16:24.864707+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:16:54.891360+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:17:24.920354+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:17:54.958983+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:18:24.977969+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:18:54.994471+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:19:25.031313+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:19:55.035929+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:20:25.044881+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:20:55.090855+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:21:25.106700+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:21:55.114541+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:22:25.120169+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:22:55.156237+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:23:25.184442+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:23:55.186905+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:24:25.204003+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:24:55.244340+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:25:25.292543+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:25:55.325870+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:26:25.349316+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:26:55.367412+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:27:25.379422+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:27:55.413217+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:28:25.431289+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:28:55.473580+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:29:25.500329+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:29:55.544528+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:30:25.549508+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:30:55.584825+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:31:25.602120+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:31:55.642563+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:32:25.646991+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:32:55.659528+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:33:25.710340+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:33:55.755877+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:34:25.769231+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:34:55.788750+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:35:25.818747+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:35:55.860517+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:36:25.906508+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:36:55.911743+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:37:25.968273+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:37:55.977460+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:38:26.014551+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:38:56.033915+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:39:26.076933+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:39:56.098303+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:40:26.120028+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:40:56.168024+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:41:26.213271+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:41:56.262574+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:42:26.293530+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:42:56.312483+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:43:26.360554+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:43:56.363347+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:44:26.406038+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:44:56.434414+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:45:26.449965+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:45:56.483563+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:46:26.534788+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:46:56.571459+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:47:26.579748+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:47:56.598422+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:48:26.631702+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:48:56.680228+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}
+{"timestamp": "2026-12-04T17:49:26.692758+00:00", "source": "reponse_auto", "evenement": "battement", "quarantaines_actives": 0}

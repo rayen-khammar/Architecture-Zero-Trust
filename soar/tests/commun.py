@@ -36,9 +36,10 @@ def charger_module(dossier):
 class ApiSimulee:
     """Remplace reponse_auto.api : enregistre (chemin, donnees) et repond comme OPNsense."""
 
-    def __init__(self, echecs=0):
+    def __init__(self, echecs=0, etats=None):
         self.appels = []
         self.echecs = echecs          # nombre d'appels qui levent une erreur avant de reussir
+        self.etats = etats or []      # lignes renvoyees par query_states (format OPNsense 26.7)
 
     def __call__(self, chemin, donnees):
         self.appels.append((chemin, donnees))
@@ -47,9 +48,14 @@ class ApiSimulee:
             raise ConnectionError("API indisponible (simulation)")
         if "/alias_util/" in chemin:
             return {"status": "done"}
-        if chemin.endswith("/kill_states"):
-            return {"dropped_states": None}   # valeur reelle inconnue hors labo
+        if chemin.endswith("/query_states"):
+            return {"rows": self.etats, "rowCount": len(self.etats), "total": len(self.etats)}
+        if "/del_state/" in chemin:
+            return {"result": ""}
         return {}
+
+    def etats_supprimes(self):
+        return [c.split("/del_state/")[1] for c, d in self.appels if "/del_state/" in c]
 
     def ajouts(self):
         return [d["address"] for c, d in self.appels if "/alias_util/add/" in c]

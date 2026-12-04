@@ -329,14 +329,14 @@ Done when: Suricata inspects all interfaces in A and B, sample alerts produced f
 Report sections: **4.5** Quarantaine & réponse automatisée · contributes to **7.4** (pannes).
 
 Tasks:
-- [ ] `suricata/rules/p5-local.rules` (SIDs 1000001–1000017, `priority:1` for quarantine-eligible), loaded next to ET Open; variants for état A (EMP_NET/SRV_NET/ADM_NET values).
-- [ ] `docs/05-reponse-auto/`: attack → rule → action → response (Q/N) → MITRE table; sequence diagram "attaque détectée et bloquée"; decision flowchart of the script.
-- [ ] OPNsense: alias `QUARANTAINE` (External/advanced), floating rules 0a/0b (src & dst QUARANTAINE, quick, logged, before all rules), API user `reponse-auto` with minimal privileges.
-- [ ] `soar/reponse_auto.py` (stdlib only): tail eve.json (rotation-safe), filters (SID lists, whitelist, circuit breaker 5/min), `alias_util/add` + `kill_states`, persistent state `/var/db/reponse_auto/quarantaines.json`, `--liberer <ip>`, heartbeat.
-- [ ] Log every decision in `/var/log/reponse_auto/reponse.json` (+ syslog local5) with **t_alerte, t_lue, t_blocage, mttr_ms** (coherence point 8) → this is P7's `actions_soar.json`.
-- [ ] `soar/rc.d/reponse_auto` with `daemon -r`; `soar/config.example.json`; `soar/tests/` (fake eve lines, mocked API).
-- [ ] Whitelist: firewall `.1`s + 192.168.100.1, 10.0.10.10, 10.0.22.50, 10.0.23.100, 10.0.30.2, 192.168.100.20. No quarantine on SID 1000002 (spoofable).
-- [ ] Run tests T1–T16 with P6, export evidence (log lines, alias content, failed curl after quarantine).
+- [x] `suricata/rules/p5-local.rules` (SIDs 1000001–1000018, `priority:1` for quarantine-eligible), loaded next to ET Open; variants for état A (EMP_NET/SRV_NET/ADM_NET values).
+- [x] `docs/05-reponse-auto/`: attack → rule → action → response (Q/N) → MITRE table; sequence diagram "attaque détectée et bloquée"; decision flowchart of the script.
+- [x] OPNsense: alias `QUARANTAINE` (External/advanced), floating rules 0a/0b (src & dst QUARANTAINE, quick, logged, before all rules), API user `reponse-auto` with minimal privileges.
+- [x] `soar/reponse_auto.py` (stdlib only): tail eve.json (rotation-safe), filters (SID lists, whitelist, circuit breaker 5/min), `alias_util/add` + `query_states`/`del_state` (exact match; `kill_states` unusable on 26.7), persistent state `/var/db/reponse_auto/quarantaines.json`, `--liberer <ip>`, heartbeat.
+- [x] Log every decision in `/var/log/reponse_auto/reponse.json` (+ syslog local5) with **t_alerte, t_lue, t_blocage, mttr_ms** (coherence point 8) → this is P7's `actions_soar.json`.
+- [x] `soar/rc.d/reponse_auto` with `daemon -r`; `soar/config.example.json`; `soar/tests/` (fake eve lines, mocked API).
+- [x] Whitelist: firewall `.1`s + 192.168.100.1, 10.0.10.10, 10.0.22.50, 10.0.23.100, 10.0.30.2, 192.168.100.20. No quarantine on SID 1000002 (spoofable).
+- [x] Run tests T1–T16 with P6, export evidence (log lines, alias content, failed curl after quarantine).
 
 Done when: each attack scenario triggers the expected alert/drop/quarantine, MTTR logged per event, script survives restart/rotation/API failure.
 
@@ -402,7 +402,7 @@ Done when: every alert of the campaign can be traced to packets, evidence is has
 | 5 | Remote admin simulated where | On Client externe (10.0.30.2), keeps 8 VMs | P3, P6 | ☐ |
 | 6 | État A without DNS/NTP | Add "LAN → pare-feu : DNS 53, NTP 123" to matrix A | P2 | ☐ |
 | 7 | IDS or IPS mode | IPS, drop on 5 high-confidence SIDs, rest alert | P4, P5 | ☐ |
-| 8 | MTTR measurement | SOAR logs t_alerte / t_blocage on same clock | P5, P7 | ☐ |
+| 8 | MTTR measurement | SOAR logs t_alerte / t_blocage on same clock | P5, P7 | ☑ (P5 side: median 481 ms, `resultats/etat-B/P5/`) |
 | 9 | Scenario IDs (T1–T16 vs A1/A3/A4) | Single catalogue in `scenarios/` | P6, P5, P7 | ☐ |
 | 10 | LLM choice & host | Pick one model, run it outside the 8 lab VMs | P7, P1 | ☐ |
 

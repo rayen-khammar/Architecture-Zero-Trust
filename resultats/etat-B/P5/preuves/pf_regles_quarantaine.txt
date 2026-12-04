@@ -1,0 +1,2 @@
+block drop log quick inet from <QUARANTAINE> to any label "bd4b2c14-711b-4316-a87c-c22ca7c158c6"
+block drop log quick inet from any to <QUARANTAINE> label "a80d7459-f38d-4566-8f9f-f09948910903"

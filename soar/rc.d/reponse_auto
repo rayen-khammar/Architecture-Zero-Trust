@@ -1,0 +1,26 @@
+#!/bin/sh
+#
+# PROVIDE: reponse_auto
+# REQUIRE: LOGIN suricata
+# KEYWORD: shutdown
+#
+# Projet 6 Zero Trust - P5 : reponse automatique (quarantaine).
+# Installation : soar/opnsense/installer_p5.sh (copie ce fichier dans /usr/local/etc/rc.d/).
+# Activation   : echo 'reponse_auto_enable="YES"' > /etc/rc.conf.d/reponse_auto
+# daemon -r relance le script s'il s'arrete (crash, cle d'API absente...) ; -P garde le pid du superviseur.
+
+. /etc/rc.subr
+
+name="reponse_auto"
+rcvar="reponse_auto_enable"
+load_rc_config $name
+
+: ${reponse_auto_enable:="NO"}
+: ${reponse_auto_script:="/usr/local/opnsense/scripts/reponse_auto/reponse_auto.py"}
+
+pidfile="/var/run/${name}.pid"
+procname="/usr/sbin/daemon"
+command="/usr/sbin/daemon"
+command_args="-r -R 5 -P ${pidfile} -t ${name} /usr/local/bin/python3 ${reponse_auto_script}"
+
+run_rc_command "$1"

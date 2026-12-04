@@ -1,0 +1,14 @@
+test,attendu,sid,action_suricata,decisions,mttr_ms,etats_supprimes,alias_pendant,alias_apres,machine
+a1_scan,"quarantaine (1000001, drop)",1000001,blocked,quarantaine,454.4,3,192.168.100.10,,avant 200 / 15:56:16.186465898 / Not shown: 300 filtered tcp ports (no-response) /  / Nmap done: 1 IP address (1 host up) scanned in 15.07 seconds / apres 000
+a6_sqli,"quarantaine (1000008, drop)",1000008,blocked,quarantaine,654.0,6,192.168.100.10,,avant 200 / 15:57:17.081902481 / sqli 000 / apres 000
+a6_traversee,"quarantaine (1000009, drop)",1000009,blocked,quarantaine,481.2,4,192.168.100.10,,15:58:18.094322336 / trav 000 / apres 000
+a6_login,quarantaine (1000007),1000007,allowed,quarantaine,772.0,26,192.168.100.10,,15:59:19.045895866 / 404 404 404 404 404 404 404 404 404 404 404 404  / apres 000
+a5_ssh,quarantaine (1000006),1000006,allowed,quarantaine,420.1,2,192.168.100.10,,16:00:19.916186236 / apres 000
+a4_lateral,quarantaine interne sans levee auto (1000003),1000003,allowed,quarantaine,388.9,1,10.0.21.11,,16:01:20.816838209 / rc=1 / apres_web 000
+liste_blanche,"drop Suricata, PAS de quarantaine",1000008,blocked,ignore_liste_blanche,,,,,16:02:21.660630159 / sqli 000 / apres 200
+etats,quarantaine + connexion ouverte coupee,1000008,blocked,quarantaine,571.8,7,192.168.100.10,,connexion ouverte 11:02:48 / connexion coupee 11:02:55 TimeoutError
+dns_tunnel,notification seule (1000018),1000018,allowed,notification,,,,,0 sans reponse / 1 sans reponse / 2 sans reponse / 3 sans reponse / 4 sans reponse / 5 sans reponse / 6 sans reponse / 7 sans reponse / 8 sans reponse / 9 sans reponse / 10 sans reponse / 11 sans reponse
+redemarrage,kill -9 : relance + quarantaine reappliquee,1000001,blocked,"demarrage,quarantaine",535.9,2,192.168.100.10,,
+rotation,quarantaine apres rotation d'eve.json,1000008,blocked,quarantaine,524.6,3,192.168.100.10,,
+panne_api,echec_api puis quarantaine,1000008,blocked,"echec_api,quarantaine",468.4,5,192.168.100.10,,
+reboot,service au demarrage + quarantaine reappliquee,1000003,allowed,"demarrage,quarantaine",457.0,4,10.0.21.11,10.0.21.11,

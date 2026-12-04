@@ -50,10 +50,10 @@ class Base(unittest.TestCase):
 
 class Decision(Base):
     def test_t1_quarantaine_source_wan(self):
-        """T1 : scan SYN (1000001) -> alias_util/add puis kill_states, levee auto apres 30 min."""
+        """T1 : scan SYN (1000001) -> alias_util/add puis query_states, levee auto apres 30 min."""
         self.traiter(alerte(1000001, ATTAQUANT, action="blocked"))
         self.assertEqual([c for c, _ in self.api.appels],
-                         ["/firewall/alias_util/add/QUARANTAINE", "/diagnostics/firewall/kill_states"])
+                         ["/firewall/alias_util/add/QUARANTAINE", "/diagnostics/firewall/query_states"])
         q = self.etat[ATTAQUANT]
         self.assertIsNotNone(q["expire"])
         self.assertAlmostEqual(q["expire"] - time.time(), self.ra.TTL_WAN, delta=5)
@@ -101,13 +101,52 @@ class Decision(Base):
         self.assertEqual(set(self.evenements()), {"ignore_liste_blanche"})
 
     def test_sid_inconnus_et_autres_evenements_ignores(self):
-        """ET Open (2049400), SID local hors listes (1000018) et evenements flow/stats : rien."""
+        """ET Open (2049400), SID local hors listes (1000099) et evenements flow/stats : rien."""
         self.traiter(alerte(2049400, ATTAQUANT, severite=2))
-        self.traiter(alerte(1000018, PC2, severite=2))
+        self.traiter(alerte(1000099, PC2, severite=2))
         self.traiter({"event_type": "stats", "timestamp": "2026-12-03T22:29:43.671994+0000"})
         self.traiter({"event_type": "flow", "src_ip": ATTAQUANT})
         self.assertEqual(self.api.appels, [])
         self.assertEqual(self.journal(), [])
+
+    def test_tunnel_dns_1000018_notification_seule(self):
+        """A3 (tunnel DNS depuis Employes) : notification, jamais de quarantaine."""
+        self.traiter(alerte(1000018, PC2, severite=2))
+        self.assertEqual(self.api.appels, [])
+        self.assertEqual(self.evenements(), ["notification"])
+
+    def test_etats_coupes_correspondance_exacte(self):
+        """Seuls les etats de 192.168.100.10 sont coupes, pas ceux de 192.168.100.100 (piege du filtre texte)."""
+        def ligne(i, src, dst):
+            return {"id": f"{i:016x}/55bbcfc6", "src_addr": src, "dst_addr": dst, "nat_addr": None}
+        self.ra.api = self.api = ApiSimulee(etats=[ligne(1, ATTAQUANT, WEB), ligne(2, WEB, ATTAQUANT),
+                                                    ligne(3, "192.168.100.100", WEB)])
+        self.traiter(alerte(1000008, ATTAQUANT))
+        self.assertEqual(self.api.etats_supprimes(), ["0000000000000001/55bbcfc6", "0000000000000002/55bbcfc6"])
+        self.assertEqual(self.journal()[-1]["etats_supprimes"], 2)
+
+
+class Configuration(Base):
+    def test_config_absente_valeurs_par_defaut(self):
+        self.assertFalse(self.ra.charger_config(os.path.join(self.tmp.name, "absent.json")))
+        self.assertEqual(self.ra.MAX_PAR_MINUTE, 5)
+
+    def test_config_exemple_identique_aux_valeurs_par_defaut(self):
+        """soar/config.example.json ne doit pas diverger du script."""
+        defaut = (self.ra.SID_QUARANTAINE, self.ra.SID_NOTIFICATION, self.ra.LISTE_BLANCHE,
+                  self.ra.RESEAUX_INTERNES, self.ra.TTL_WAN, self.ra.MAX_PAR_MINUTE, self.ra.ALIAS)
+        self.assertTrue(self.ra.charger_config(str(Path(__file__).resolve().parents[1] / "config.example.json")))
+        self.assertEqual(defaut, (self.ra.SID_QUARANTAINE, self.ra.SID_NOTIFICATION, self.ra.LISTE_BLANCHE,
+                                  self.ra.RESEAUX_INTERNES, self.ra.TTL_WAN, self.ra.MAX_PAR_MINUTE, self.ra.ALIAS))
+
+    def test_config_remplace_les_valeurs(self):
+        p = os.path.join(self.tmp.name, "c.json")
+        with open(p, "w") as f:
+            json.dump({"max_quarantaines_par_minute": 2, "liste_blanche": [ATTAQUANT]}, f)
+        self.ra.charger_config(p)
+        self.assertEqual(self.ra.MAX_PAR_MINUTE, 2)
+        self.traiter(alerte(1000001, ATTAQUANT))
+        self.assertEqual(self.evenements(), ["ignore_liste_blanche"])
 
 
 class GardeFous(Base):

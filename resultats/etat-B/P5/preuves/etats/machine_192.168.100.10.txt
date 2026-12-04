@@ -1,0 +1,3 @@
+
+connexion ouverte 11:02:48
+connexion coupee 11:02:55 TimeoutError
