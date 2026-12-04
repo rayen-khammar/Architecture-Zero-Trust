@@ -1,0 +1,11 @@
+TOPOLOGIE ZERO TRUST (ÉTAT B) :
+- WAN : 192.168.100.0/24 (Attaquant .10, Client externe .20)
+- DMZ (VLAN 10) : 10.0.10.0/24 (Serveur Web .10, ports 80/443 uniquement)
+- Employés (VLAN 21) : 10.0.21.0/24 (PC Employé 1 .10, PC Employé 2 compromis .11)
+- Serveurs (VLAN 22) : 10.0.22.0/24 (Base de données MySQL .50, port 3306 uniquement depuis DMZ)
+- Admin (VLAN 23) : 10.0.23.0/24 (Poste admin .100)
+
+FICHES MITRE ATT&CK & PLAYBOOKS DE REMÉDIATION :
+- Technique T1595.001 (Active Scanning: Scanning IP Blocks) / T1046 (Network Service Discovery) : Balayage de ports SYN/NULL/Xmas depuis le WAN. Criticité : Moyenne. Remédiation : Vérifier l'ajout de l'IP source à l'alias QUARANTAINE sur OPNsense et contrôler les logs pf.
+- Technique T1021.004 (Lateral Movement: Remote Services SSH) : Tentative de connexion depuis le VLAN 21 (Employés) vers le VLAN 22 (Serveurs/BDD) ou VLAN 23 (Admin). Criticité : Critique (poste interne compromis). Remédiation : Maintenir l'isolation du poste dans l'alias QUARANTAINE, déconnecter le poste du réseau et lancer une analyse forensique mémoire/disque.
+- Technique T1110 (Credential Access: Brute Force) : Tentatives répétées d'authentification SSH ou Web. Criticité : Élevée. Remédiation : Bloquer l'IP source via l'API OPNsense, vérifier le verrouillage des comptes et imposer l'authentification par clé SSH via le tunnel WireGuard wg0 (10.0.30.0/24).

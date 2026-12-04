@@ -1,0 +1,5 @@
+scenario_id,type,nom,community_id,ip_src,ip_dst,t_debut
+N1,legitime,Navigation Web HTTP,1:abcd1111,192.168.100.20,10.0.10.10,2026-11-27T10:00:00Z
+A1,attaque,Balayage SYN Nmap,1:beef2222,192.168.100.10,10.0.10.10,2026-11-27T10:01:00Z
+A4,attaque,Mouvement lateral SSH,1:dead3333,10.0.21.11,10.0.22.50,2026-11-27T10:02:00Z
+A5,attaque,Force brute SSH WAN,1:cafe4444,192.168.100.10,10.0.10.10,2026-11-27T10:03:00Z
