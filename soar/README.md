@@ -81,3 +81,21 @@ Garde-fous :
 - **Essais :** chaque appel d'API est tenté 3 fois au plus (pauses de 0,5, 1 et 2 s).
 
 Les scénarios de test T1 à T16 sont dans la section 7 du PDF.
+
+## 4. Tests hors labo (`soar/tests/`)
+
+Les deux outils chargent le vrai script et remplacent l'API OPNsense par une simulation : aucune clé ni pare-feu nécessaire.
+
+```sh
+python -m unittest discover -s soar/tests -v        # 25 tests : garde-fous, levées, pannes, lecture d'eve.json
+python soar/tests/rejouer_eve.py resultats/etat-B/eve-tests-B.json \
+       --sortie resultats/etat-B/P5_rejeu_reponse.json --perf
+```
+
+`rejouer_eve.py` fait passer un eve.json réel dans le script, avec une horloge qui suit l'horodatage des événements. Il montre les **décisions** du script, pas le MTTR ni l'effet réel sur pf : ceux-ci se mesurent dans le labo.
+
+Le rapport du module (`rapport/P5/`) est généré à partir de ces résultats :
+
+```sh
+python rapport/P5/figures_p5.py && python rapport/P5/generer_rapport_p5.py   # reportlab, matplotlib, pymupdf
+```
