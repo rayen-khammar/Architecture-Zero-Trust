@@ -1,0 +1,12 @@
+scenario,id_tactique,tactique,id_technique,technique,detection_attendue,statut
+A1,TA0043,Reconnaissance,T1595.001,Active Scanning: Scanning IP Blocks,Suricata : règle de scan,repris du livrable
+A1,TA0007,Discovery,T1046,Network Service Discovery,Suricata + journaux du pare-feu,repris du livrable
+A2,TA0040,Impact,T1498.001,Network Denial of Service: Direct Network Flood,Suricata + limitation du débit,repris du livrable
+A3,TA0011,Command and Control,T1071.004,Application Layer Protocol: DNS,Règle DNS + assistant IA,repris du livrable
+A3,TA0010,Exfiltration,T1041,Exfiltration Over C2 Channel,Règle DNS + assistant IA,proposé : à vérifier sur attack.mitre.org
+A4,TA0008,Lateral Movement,T1021.004,Remote Services: SSH,Refus par la segmentation + journaux,repris du livrable
+A4,TA0007,Discovery,T1018,Remote System Discovery,Alerte sur balayage ICMP (sid 1000011),proposé : à vérifier sur attack.mitre.org
+A5,TA0006,Credential Access,T1110,Brute Force,Suricata sid 1000006 + refus journalisé,repris du livrable (à compléter avec la règle Suricata)
+A6,TA0001,Initial Access,T1190,Exploit Public-Facing Application,Suricata sid 1000008-09 (injection SQL et traversée),proposé : à vérifier sur attack.mitre.org
+A6,TA0006,Credential Access,T1110,Brute Force,Suricata sid 1000007 (formulaire web),proposé : à vérifier sur attack.mitre.org
+N4,TA0001,Initial Access,T1133,External Remote Services,Alerte sur tout flux du tunnel hors SSH (cas du tunnel détourné),proposé : hors campagne principale
