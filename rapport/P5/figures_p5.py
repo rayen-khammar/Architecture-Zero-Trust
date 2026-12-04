@@ -3,6 +3,7 @@
 
 - sequence-attaque-bloquee.png et activite-reponse-auto.png : diagrammes du livrable de
   conception P5 (docs/pdf/P5-regles-Suricata-et-reponse-automatique.pdf), extraits en 3x ;
+- mttr-labo.png : MTTR mesure en laboratoire (resultats/etat-B/P5/mttr.csv) ;
 - chronologie-rejeu.png : alertes reelles du labo (eve-tests-B.json de P4) et decisions du
   rejeu de reponse_auto.py (resultats/etat-B/P5_rejeu_reponse.json).
 
@@ -25,7 +26,7 @@ CONCEPTION = RACINE / "docs" / "pdf" / "P5-regles-Suricata-et-reponse-automatiqu
 REJEU = RACINE / "resultats" / "etat-B" / "P5_rejeu_reponse.json"
 
 SID_QUARANTAINE = {1000001, 1000003, 1000004, 1000005, 1000006, 1000007, 1000008, 1000009, 1000010, 1000011}
-SID_NOTIFICATION = {1000002, 1000012, 1000013, 1000014, 1000015, 1000016, 1000017}
+SID_NOTIFICATION = {1000002, 1000012, 1000013, 1000014, 1000015, 1000016, 1000017, 1000018}
 
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
                      "font.size": 9})
@@ -94,6 +95,31 @@ def chronologie(chemin_eve):
     print("ecrit", FIG / "chronologie-rejeu.png")
 
 
+def mttr_labo():
+    import csv
+    chemin = RACINE / "resultats" / "etat-B" / "P5" / "mttr.csv"
+    if not chemin.exists():
+        return
+    lignes = [(l["test"], float(x)) for l in csv.DictReader(chemin.open(encoding="utf-8"))
+              for x in l["mttr_ms"].split(";") if x]
+    noms = [t.replace("_", " ") for t, _ in lignes]
+    vals = [v for _, v in lignes]
+    med = sorted(vals)[len(vals) // 2]
+    fig, ax = plt.subplots(figsize=(7.2, 3.0), dpi=200)
+    ax.barh(noms, vals, color="#1f4e79")
+    ax.axvline(med, color="#c00000", lw=1, ls="--")
+    ax.text(med, len(vals) - 0.4, f" mediane {med:.0f} ms", color="#c00000", va="bottom", fontsize=8)
+    for i, v in enumerate(vals):
+        ax.text(v + 8, i, f"{v:.0f}", va="center", fontsize=7)
+    ax.set_xlabel("MTTR (ms) : alerte Suricata -> blocage effectif")
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(vals) * 1.15)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "mttr-labo.png")
+    print("ecrit", FIG / "mttr-labo.png")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--eve", default=str(RACINE / "resultats" / "etat-B" / "eve-tests-B.json"))
@@ -101,3 +127,4 @@ if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
     extraire_diagrammes()
     chronologie(a.eve)
+    mttr_labo()
