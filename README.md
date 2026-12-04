@@ -44,7 +44,7 @@ Full conventions: [`CONVENTIONS.md`](CONVENTIONS.md).
 | P1 | Project lead / security architect – global architecture, coherence, integration, report |
 | P2 | Firewall – addressing plan, état A, stateful rules, OPNsense |
 | P3 | Segmentation – VLANs, Zero Trust état B, target flow matrix, WireGuard |
-| P4 | IDS/IPS – Suricata placement, mode and configuration |
+| P4 | IDS/IPS – Suricata placement, mode and configuration – see [`README-P4.md`](README-P4.md) |
 | P5 | IDS/IPS – detection rules, automatic response, quarantine |
 | P6 | Validation – nominal / attack / failure scenarios, protocol, MITRE ATT&CK |
 | P7 | SOC quantitative validation – KPI engine, AI/RAG assistant |
