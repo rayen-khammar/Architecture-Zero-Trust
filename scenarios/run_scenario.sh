@@ -35,7 +35,7 @@ VERITE="${VERITE:-./verite_terrain.csv}"
 horodatage() { date +%Y-%m-%dT%H:%M:%S.%3N%:z; }
 
 # En-tête du CSV, créé une seule fois
-if [ ! -f "$VERITE" ]; then
+if [ ! -s "$VERITE" ]; then   # -s : crée l'en-tête aussi si le fichier existe mais est vide
   echo "horodatage_debut,horodatage_fin,ip_src,ip_dst,port,scenario,type,etat,essai,code_retour" > "$VERITE"
 fi
 
@@ -54,9 +54,20 @@ for i in $(seq 1 "$REPS"); do
   code=$?
   fin=$(horodatage)
 
+  # 126/127 = commande introuvable ou non exécutable : RIEN n'a été lancé.
+  # On n'écrit pas la ligne (sinon la vérité terrain contiendrait une attaque
+  # qui n'a jamais eu lieu, comptée ensuite comme "manquée" par P7) et on s'arrête.
+  if [ "$code" -eq 126 ] || [ "$code" -eq 127 ]; then
+    echo "[run_scenario] ERREUR : commande introuvable ou non exécutable (code $code)." >&2
+    echo "[run_scenario] Outil manquant ? Fichier sans droit d'exécution ? Essai NON enregistré." >&2
+    exit 3
+  fi
+
   echo "$debut,$fin,$SRC,$DST,$PORT,$ID,$TYPE,$ETAT,$essai,$code" >> "$VERITE"
   id_min=$(echo "$ID" | tr 'A-Z' 'a-z')
   echo "[run_scenario] $ID essai $essai (code $code) – capture suggérée : ${ETAT}_${id_min}_${essai}_C<n>.pcap"
 
   if [ "$i" -lt "$REPS" ]; then sleep "$PAUSE"; fi
 done
+
+exit 0   # 0 = tous les essais ont été lancés et enregistrés (le code de chaque essai est dans le CSV)
