@@ -126,6 +126,8 @@ SQL
     printf '%s\n' "$WORDLIST" > /home/lab/wordlist.txt
     printf '%s\n' root admin lab debian user > /home/lab/users.txt
     chown lab:lab /home/lab/wordlist.txt /home/lab/users.txt
+    # ntpdate (scenario N3 de P6) doit etre dans le PATH de l'utilisateur lab
+    if [ -x /usr/sbin/ntpdate ]; then ln -sf /usr/sbin/ntpdate /usr/local/bin/ntpdate; fi
     ;;
 esac
 
