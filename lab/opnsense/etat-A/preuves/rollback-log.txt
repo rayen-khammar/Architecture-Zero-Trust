@@ -1,0 +1,4 @@
+Thu Dec  3 23:23:31 UTC 2026 timer armed for 300s
+Thu Dec  3 23:24:14 UTC 2026 manual restore of config_before.xml (validation step interrupted), timer cancelled
+Thu Dec  3 23:25:43 UTC 2026 timer armed for 300s
+Fri Dec  4 00:26:06 CET 2026 access verified from 10.0.20.100 (GUI 200 + SSH): rollback cancelled

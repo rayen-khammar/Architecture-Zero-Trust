@@ -1,0 +1,62 @@
+=== Thu Dec  3 23:25:43 UTC 2026 deploy start (rev 1796340335.0000)
+{
+    "wan": {
+        "ifcfg": {
+            "if": "em0",
+            "enable": "1",
+            "ipaddr": "dhcp",
+            "ipaddrv6": "dhcp6",
+            "blockbogons": "1",
+            "blockpriv": "1",
+            "devices": [
+                "em0"
+            ]
+        },
+        "ppps": []
+    },
+    "opt1": {
+        "ifcfg": {
+            "if": "em2",
+            "enable": "1",
+            "devices": [
+                "em2"
+            ]
+        },
+        "ppps": []
+    }
+}
+--- validation
+validated OPNsense\Firewall\Alias
+validated OPNsense\Firewall\Filter
+validated OPNsense\Unbound\Unbound
+validated OPNsense\Dnsmasq\Dnsmasq
+
+--- aliases
+WEB_SERVER  host  10.0.10.10
+DB_SERVER   host  10.0.20.50
+ADMIN_PC    host  10.0.20.100
+PORTS_WEB   port  80,443
+
+--- rules (MVC filter model)
+wan  seq=10   pass  inet   TCP  any        -> WEB_SERVER port=PORTS_WEB log=1  WAN: autoriser HTTP/HTTPS (PORTS_WEB) depuis Internet vers WEB_SERVER en DMZ
+wan  seq=20   block inet46 any  any        -> any        port=          log=1  WAN: bloquer et journaliser tout le reste (refus par defaut)
+lan  seq=110  pass  inet   TCP  lan        -> wan        port=PORTS_WEB log=1  LAN: autoriser HTTP/HTTPS (PORTS_WEB) du reseau LAN vers le reseau WAN
+lan  seq=120  pass  inet   UDP  lan        -> (self)     port=53        log=1  LAN: autoriser DNS (UDP 53) vers le pare-feu (Unbound)
+lan  seq=130  pass  inet   UDP  lan        -> (self)     port=123       log=1  LAN: autoriser NTP (UDP 123) vers le pare-feu (ntpd)
+lan  seq=140  pass  inet   TCP  ADMIN_PC   -> WEB_SERVER port=22        log=1  LAN: autoriser SSH (TCP 22) de ADMIN_PC vers WEB_SERVER (administration)
+lan  seq=150  block inet46 any  any        -> any        port=          log=1  LAN: bloquer et journaliser tout le reste (refus par defaut)
+opt1 seq=210  pass  inet   TCP  WEB_SERVER -> DB_SERVER  port=3306      log=1  DMZ: autoriser MySQL (TCP 3306) de WEB_SERVER vers DB_SERVER
+opt1 seq=220  block inet46 any  any        -> any        port=          log=1  DMZ: bloquer et journaliser tout le reste (refus par defaut)
+=== Thu Dec  3 23:25:44 UTC 2026 validation OK, applying
+[1/5] interfaces
+  reset + configure wan
+  reset + configure opt1
+[2/5] routing
+[3/5] timezone, hostname, resolver
+[4/5] dns + dhcp services (unbound, dnsmasq)
+[5/5] firewall filter
+Configuring firewall.......done.
+APPLY DONE
+--- ntpd restart (listen on LAN)
+Service `ntpd' has been restarted.
+=== Fri Dec  4 00:25:54 CET 2026 DEPLOY DONE

@@ -1,0 +1,55 @@
+# Verification des VM clientes - etat A (2026-12-06 13:28:10)
+
+## client-externe  -  2026-12-06 13:28:09 CET
+enp0s3           UP             192.168.100.20/24 
+route par defaut : default via 192.168.100.1 dev enp0s3 proto static 
+route IPv6 par defaut : aucune
+Internet IPv4 : non (normal, isole)
+Internet IPv6 : non (normal, isole)
+passerelle 192.168.100.1 (ARP) : 08:00:27:09:de:dc DELAY
+ports en ecoute : 0.0.0.0:22 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 
+
+## attaquant  -  2026-12-06 13:28:14 CET
+enp0s3           UP             192.168.100.10/24 
+route par defaut : default via 192.168.100.1 dev enp0s3 proto static 
+route IPv6 par defaut : aucune
+Internet IPv4 : non (normal, isole)
+Internet IPv6 : non (normal, isole)
+passerelle 192.168.100.1 (ARP) : 08:00:27:09:de:dc DELAY
+ports en ecoute : 0.0.0.0:22 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 
+outils : nmap hydra hping3 mariadb 
+
+## srv-web  -  2026-12-06 13:28:16 CET
+enp0s3           UP             10.0.10.10/24 
+route par defaut : default via 10.0.10.1 dev enp0s3 proto static 
+route IPv6 par defaut : aucune
+Internet IPv4 : non (normal, isole)
+Internet IPv6 : non (normal, isole)
+passerelle 10.0.10.1 (ARP) : 08:00:27:1d:97:52 REACHABLE
+ports en ecoute : 0.0.0.0:22 0.0.0.0:443 0.0.0.0:80 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 
+nginx local HTTP : 200
+nginx local HTTPS : 200
+flux nominal srv-web -> srv-bdd:3306 (regle DMZ 210) :
+clients
+3
+
+## srv-bdd  -  2026-12-06 13:28:21 CET
+enp0s3           UP             10.0.20.50/24 
+route par defaut : default via 10.0.20.1 dev enp0s3 proto static 
+route IPv6 par defaut : aucune
+Internet IPv4 : non (normal, isole)
+Internet IPv6 : non (normal, isole)
+passerelle 10.0.20.1 (ARP) : 08:00:27:91:46:d0 DELAY
+ports en ecoute : 0.0.0.0:22 0.0.0.0:3306 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 
+DNS via le pare-feu : 10.0.20.1
+
+## pc-employe2  -  2026-12-06 13:28:24 CET
+enp0s3           UP             10.0.20.11/24 
+route par defaut : default via 10.0.20.1 dev enp0s3 proto static 
+route IPv6 par defaut : aucune
+Internet IPv4 : non (normal, isole)
+Internet IPv6 : non (normal, isole)
+passerelle 10.0.20.1 (ARP) : 08:00:27:91:46:d0 REACHABLE
+ports en ecoute : 0.0.0.0:22 127.0.0.53%lo:53 127.0.0.54:53 [::]:22 
+DNS via le pare-feu : 10.0.20.1
+outils : nmap hydra mariadb 

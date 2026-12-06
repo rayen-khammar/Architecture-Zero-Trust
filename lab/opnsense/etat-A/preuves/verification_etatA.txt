@@ -1,0 +1,79 @@
+##### hostname / date
+fw-etatA.lab.local
+Fri Dec  4 00:26:17 CET 2026
+##### interfaces
+em0: 192.168.100.1 0xffffff00 
+em1: 10.0.20.1 0xffffff00 
+em2: 10.0.10.1 0xffffff00 
+##### routes (no default gateway expected)
+Routing tables
+
+Internet:
+Destination        Gateway            Flags         Netif Expire
+10.0.10.0/24       link#3             U               em2
+10.0.10.1          link#4             UHS             lo0
+10.0.20.0/24       link#2             U               em1
+10.0.20.1          link#4             UHS             lo0
+127.0.0.1          link#4             UH              lo0
+192.168.100.0/24   link#1             U               em0
+192.168.100.1      link#4             UHS             lo0
+##### pf: user rules (labels = MVC rule uuid)
+block drop in log on ! em2 inet from 10.0.10.0/24 to any
+block drop in log on ! em1 inet from 10.0.20.0/24 to any
+block drop in log on ! em0 inet from 192.168.100.0/24 to any
+block drop in log on em0 inet6 from fe80::a00:27ff:fe09:dedc to any
+pass in log quick on em1 proto tcp from any to (self) port = ssh flags S/SA keep state label "60533d555322b9f6a009f71c1c471480"
+pass in log quick on em1 proto tcp from any to (self) port = http flags S/SA keep state label "01e83daa25c4483dee217a7ecd7c9a88"
+pass in log quick on em1 proto tcp from any to (self) port = https flags S/SA keep state label "3345e04986bd5750d23b77cbbb21271f"
+pass in log quick on em0 inet proto tcp from any to <WEB_SERVER> port = http flags S/SA keep state label "378c34ad-6fe3-46a4-ad9b-d045903c6403"
+pass in log quick on em0 inet proto tcp from any to <WEB_SERVER> port = https flags S/SA keep state label "378c34ad-6fe3-46a4-ad9b-d045903c6403"
+block drop in log quick on em0 inet all label "88c3d23d-1ab8-4e22-a42e-33b2b239f054"
+block drop in log quick on em0 inet6 all label "88c3d23d-1ab8-4e22-a42e-33b2b239f054"
+pass in log quick on em1 inet proto tcp from (em1:network) to (em0:network) port = http flags S/SA keep state label "6c517349-8e70-40eb-ad54-601b8ab4cefe"
+pass in log quick on em1 inet proto tcp from (em1:network) to (em0:network) port = https flags S/SA keep state label "6c517349-8e70-40eb-ad54-601b8ab4cefe"
+pass in log quick on em1 inet proto udp from (em1:network) to (self) port = domain keep state label "2ca47c74-6504-4c57-b50e-49cfdfa125b9"
+pass in log quick on em1 inet proto udp from (em1:network) to (self) port = ntp keep state label "b48859c3-8ae2-46d6-9fb6-259d0db42ddc"
+pass in log quick on em1 inet proto tcp from <ADMIN_PC> to <WEB_SERVER> port = ssh flags S/SA keep state label "bb7eeacb-30be-4d5d-a5ab-731924e51d5c"
+block drop in log quick on em1 inet all label "588c4d31-b20e-40cd-86af-20addcb83ae1"
+block drop in log quick on em1 inet6 all label "588c4d31-b20e-40cd-86af-20addcb83ae1"
+pass in log quick on em2 inet proto tcp from <WEB_SERVER> to <DB_SERVER> port = mysql flags S/SA keep state label "53e06a96-146f-4ea6-b655-c347a76cf391"
+block drop in log quick on em2 inet all label "d372b13c-b2e8-49ac-9050-644797afd65f"
+block drop in log quick on em2 inet6 all label "d372b13c-b2e8-49ac-9050-644797afd65f"
+##### pf: alias tables
+WEB_SERVER: 10.0.10.10 
+DB_SERVER: 10.0.20.50 
+ADMIN_PC: 10.0.20.100 
+##### rules.debug: user rules with descriptions
+10:WEB_SERVER = "<WEB_SERVER>"
+12:DB_SERVER = "<DB_SERVER>"
+14:ADMIN_PC = "<ADMIN_PC>"
+15:PORTS_WEB = "{ 80 443 }"
+149:pass in log quick on em1 proto tcp from {any} to {(self)} port {22} keep state label "60533d555322b9f6a009f71c1c471480" # anti-lockout rule
+150:pass in log quick on em1 proto tcp from {any} to {(self)} port {80} keep state label "01e83daa25c4483dee217a7ecd7c9a88" # anti-lockout rule
+151:pass in log quick on em1 proto tcp from {any} to {(self)} port {443} keep state label "3345e04986bd5750d23b77cbbb21271f" # anti-lockout rule
+153:pass in log quick on em0 inet proto tcp from {any} to $WEB_SERVER port $PORTS_WEB keep state label "378c34ad-6fe3-46a4-ad9b-d045903c6403" # WAN: autoriser HTTP/HTTPS (PORTS_WEB) depuis Internet vers WEB_SERVER en DMZ
+155:block in log quick on em0 inet from {any} to {any} label "88c3d23d-1ab8-4e22-a42e-33b2b239f054" # WAN: bloquer et journaliser tout le reste (refus par defaut)
+157:block in log quick on em0 inet6 from {any} to {any} label "88c3d23d-1ab8-4e22-a42e-33b2b239f054" # WAN: bloquer et journaliser tout le reste (refus par defaut)
+158:pass in log quick on em1 inet proto tcp from {(em1:network)} to {(em0:network)} port $PORTS_WEB keep state label "6c517349-8e70-40eb-ad54-601b8ab4cefe" # LAN: autoriser HTTP/HTTPS (PORTS_WEB) du reseau LAN vers le reseau WAN
+161:pass in log quick on em1 inet proto tcp from $ADMIN_PC to $WEB_SERVER port {22} keep state label "bb7eeacb-30be-4d5d-a5ab-731924e51d5c" # LAN: autoriser SSH (TCP 22) de ADMIN_PC vers WEB_SERVER (administration)
+163:block in log quick on em1 inet from {any} to {any} label "588c4d31-b20e-40cd-86af-20addcb83ae1" # LAN: bloquer et journaliser tout le reste (refus par defaut)
+165:block in log quick on em1 inet6 from {any} to {any} label "588c4d31-b20e-40cd-86af-20addcb83ae1" # LAN: bloquer et journaliser tout le reste (refus par defaut)
+166:pass in log quick on em2 inet proto tcp from $WEB_SERVER to $DB_SERVER port {3306} keep state label "53e06a96-146f-4ea6-b655-c347a76cf391" # DMZ: autoriser MySQL (TCP 3306) de WEB_SERVER vers DB_SERVER
+168:block in log quick on em2 inet from {any} to {any} label "d372b13c-b2e8-49ac-9050-644797afd65f" # DMZ: bloquer et journaliser tout le reste (refus par defaut)
+170:block in log quick on em2 inet6 from {any} to {any} label "d372b13c-b2e8-49ac-9050-644797afd65f" # DMZ: bloquer et journaliser tout le reste (refus par defaut)
+##### listening DNS/NTP
+root    ntpd       66271 20 udp4  10.0.20.1:123         *:*                  
+root    ntpd       66271 23 udp4  127.0.0.1:123         *:*                  
+unbound unbound     3859  5 udp4  127.0.0.1:53          *:*                  
+unbound unbound     3859  6 tcp4  127.0.0.1:53          *:*                  
+unbound unbound     3859 11 udp4  10.0.20.1:53          *:*                  
+unbound unbound     3859 12 tcp4  10.0.20.1:53          *:*                  
+unbound unbound     3859 13 udp4  127.0.0.1:53          *:*                  
+unbound unbound     3859 14 tcp4  127.0.0.1:53          *:*                  
+unbound unbound     3859 19 udp4  10.0.20.1:53          *:*                  
+unbound unbound     3859 20 tcp4  10.0.20.1:53          *:*                  
+##### DHCP servers
+no DHCP server process running
+##### unbound/ntpd status
+unbound is running as pid 3859.
+ntpd is running as pid 66271.

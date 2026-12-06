@@ -1,0 +1,29 @@
+#cloud-config
+# Image de base commune aux 5 VM clientes de l'etat A (Debian 13).
+hostname: deb13-base
+manage_etc_hosts: true
+timezone: Africa/Tunis
+users:
+  - name: lab
+    gecos: Lab Etat A
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: false
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEilaTXjQnNJ86VlANu+CnMssxB48YdZ28t0KuIBRhfd etatA-lab-vms
+chpasswd:
+  expire: false
+  users:
+    - {name: lab, password: "Lab-EtatA-2026", type: text}
+ssh_pwauth: true
+package_update: true
+packages:
+  - curl
+  - netcat-openbsd
+  - tcpdump
+  - iputils-ping
+  - traceroute
+  - bind9-dnsutils
+  - nano
+  - less
