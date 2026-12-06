@@ -62,7 +62,7 @@ Le vrai mot de passe n'en fait pas partie.
      | srv-web | nginx (certificat HTTPS auto-signé), client MariaDB |
      | srv-bdd | MariaDB, qui écoute sur toutes les interfaces |
      | attaquant | nmap, hping3, hydra, client MariaDB |
-     | pc-employe2 | nmap, hydra, client MariaDB |
+     | pc-employe2 | nmap, hydra, client MariaDB, ntpdate (scénario N3) |
      | client-externe | aucun (curl est déjà là) |
 
    - réseau final avec netplan.

@@ -35,7 +35,7 @@ case $ROLE in
   attaquant) PKGS="nmap hydra hping3 mariadb-client" ;;
   web)       PKGS="nginx mariadb-client openssl" ;;
   bdd)       PKGS="mariadb-server" ;;
-  pc2)       PKGS="nmap hydra mariadb-client" ;;
+  pc2)       PKGS="nmap hydra mariadb-client ntpsec-ntpdate" ;;
   *) echo "role inconnu: $ROLE" >&2; exit 1 ;;
 esac
 if [ -n "$PKGS" ]; then
